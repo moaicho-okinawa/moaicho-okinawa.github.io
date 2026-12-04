@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1677b3">
+<title>沖縄 模合帳 v9-22</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --sky:#3aa7dc; --sky-deep:#1677b3; --sea:#0a8fa6; --sea-deep:#06637a;
+  --sand:#fff8ea; --paper:#ffffff; --ink:#12344a; --muted:#56707f; --line:#d7e6ec;
+  --hibiscus:#e0364a; --hibiscus-soft:#fde6e8; --sun:#ffc53d; --sun-soft:#fff3cc;
+  --ok:#1c8a55; --ok-soft:#dff3e8; --warn:#c0501f; --warn-soft:#fdeadf; --later:#8a5a00; --later-soft:#fff1cf;
+  --line-green:#06c755;
+  --f-head:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+  --f-body:"Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
+h2{font-size:1.2rem}
+h3{font-size:1.05rem}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky-deep) 0%,var(--sky) 55%,#8fd3f0 100%);color:#fff;overflow:hidden}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:120px;display:block}
+.hero-in{position:relative;max-width:720px;margin:0 auto;padding-block:16px 92px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:1.6rem;letter-spacing:.08em;text-shadow:0 2px 0 rgba(6,60,90,.35)}
+.brand small{display:block;font-size:.8rem;opacity:.9;letter-spacing:.04em}
+.gsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gsel select{flex:1 1 200px;font-weight:700;background:#fff;color:var(--ink);border-color:#fff}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.92);color:var(--ok);max-width:100%}
+.status.bad{background:#fff;color:var(--hibiscus);border:2px solid var(--hibiscus)}
+.status.wait{color:var(--muted)}
+.minsa{height:12px;background:
+  repeating-linear-gradient(90deg,var(--sea-deep) 0 10px,transparent 10px 14px,var(--sea-deep) 14px 18px,transparent 18px 22px,var(--sea-deep) 22px 26px,transparent 26px 30px,var(--sea-deep) 30px 34px,transparent 34px 38px,var(--sea-deep) 38px 42px,transparent 42px 56px),
+  var(--sun)}
+.wrap{max-width:720px;margin:0 auto;padding-block:16px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel.key{border:3px solid var(--sea)}
+.eyebrow{font-size:.82rem;font-weight:700;color:var(--sea-deep);letter-spacing:.08em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.muted{color:var(--muted);font-size:.92rem}
+.hint{color:var(--muted);font-size:.88rem;margin:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:46px;min-width:0;width:100%}
+textarea{min-height:120px;font-size:.85rem;font-family:ui-monospace,monospace}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button,.btn{font:inherit;font-weight:700;border-radius:12px;padding:10px 14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.primary,button.primary{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.hib,button.hib{background:var(--hibiscus);border-color:var(--hibiscus);color:#fff}
+.btn.line,button.line{background:var(--line-green);border-color:var(--line-green);color:#fff}
+button.danger{color:var(--hibiscus);border-color:var(--hibiscus)}
+button.small{min-height:40px;padding:6px 10px;font-size:.9rem}
+button:disabled{opacity:.45;cursor:default}
+.grow{flex:1 1 180px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sum div{background:var(--sand);border-radius:12px;padding:8px 12px}
+.sum b{display:block;font-family:var(--f-head);font-size:1.25rem}
+.sum span{font-size:.82rem;color:var(--muted)}
+.recv{background:var(--hibiscus-soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.recv .who{font-family:var(--f-head);font-size:1.15rem;font-weight:700;overflow-wrap:anywhere}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.mrow:first-child{border-top:0}
+.mname{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.mdue{color:var(--muted);font-size:.88rem}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px;padding:6px 12px;font-size:.95rem;background:#fff}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-pressed="true"].s-paid{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"].s-unpaid{background:var(--warn);color:#fff}
+.seg button[aria-pressed="true"].s-later{background:var(--sun);color:var(--ink)}
+.att{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.att label{display:inline-flex;gap:6px;align-items:center}
+.att input[type=checkbox]{width:24px;height:24px;min-height:0}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.later{background:var(--later-soft);color:var(--later)}
+.pill.sea{background:#dff1f6;color:var(--sea-deep)}
+.hitem{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.hitem:first-of-type{border-top:0;padding-top:0}
+.hhead{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;min-height:48px;width:100%}
+.hhead:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+.hno{font-family:var(--f-head);font-weight:700;color:var(--sea-deep)}
+.hwho{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.hsub{grid-column:2/-1;font-size:.85rem;color:var(--muted)}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:.9rem}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl td.r,.tbl th.r{text-align:right}
+.banner{border-radius:12px;padding:12px 14px;font-size:.95rem;background:var(--sun-soft);border:1px solid var(--sun)}
+.banner.err{background:var(--hibiscus-soft);border-color:var(--hibiscus);color:#7a1020}
+.banner.info{background:#e4f4fa;border-color:var(--sky)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:3px solid var(--sea);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+nav.tabs button{border:0;border-radius:0;min-height:62px;flex-direction:column;gap:0;font-size:.78rem;padding:6px 2px;color:var(--muted);background:#fff}
+nav.tabs button .ic{font-size:1.25rem;line-height:1.2}
+nav.tabs button[aria-current="page"]{color:var(--sea-deep);background:#e4f4fa}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,40,60,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:18px;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--hibiscus)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;max-width:calc(100% - 32px)}
+.welcome{align-items:flex-start}
+.hib-deco{width:56px;height:56px;flex:none}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+
+:root{--sky:#079fe8;--sky-deep:#0875cf;--sea:#0879df;--sea-deep:#064b9c;--sand:#f2f9ff;--line:#d7e5f4;--ink:#14264a;--muted:#586b88;--hibiscus:#ed3d65;--ok:#159447;}
+body{background:linear-gradient(180deg,#e9f7ff 0,#f8fbff 280px,#f2f9ff 100%);font-size:16px}
+.hero{background:linear-gradient(135deg,#04b5f5 0%,#0875d1 58%,#0751a5 100%);}
+.hero-in{padding-top:14px;padding-bottom:86px;gap:12px}
+.brand{justify-content:center;gap:12px}
+.brand h1{font-size:clamp(2.15rem,8vw,3.2rem);font-weight:1000;letter-spacing:.12em;color:#ffe64b;-webkit-text-stroke:1px #083c83;text-shadow:0 3px 0 #063b81,0 5px 8px #063b8180}
+.brand small{text-align:center;font-weight:800;font-size:.9rem;text-shadow:0 1px 3px #064b9c}
+.brand .hib-deco{filter:drop-shadow(0 3px 3px #03477c66)}
+.gsel{background:#ffffffdf;padding:9px;border-radius:16px;box-shadow:0 3px 12px #064b9c33}
+.gsel select{border-color:#c6def5}
+.status{box-shadow:0 2px 6px #064b9c22}
+.minsa{height:9px;background:repeating-linear-gradient(90deg,#0873a8 0 8px,transparent 8px 12px,#0873a8 12px 16px,transparent 16px 20px),#ffd64a}
+.wrap{padding-top:14px;gap:14px}
+.panel{border:1px solid #d9e7f6;border-radius:20px;box-shadow:0 5px 18px #174c8010;padding:15px}
+.panel.key{border:2px solid #5ab5ef;box-shadow:0 6px 20px #167ac522}
+.panel h2{font-size:1.22rem;color:#103d78}
+.eyebrow{color:#0873b9}
+button,.btn{border-radius:14px;box-shadow:0 2px 4px #173e6510}
+button.primary,.btn.primary{background:linear-gradient(135deg,#1598f2,#0765ce);border-color:#0877d5}
+button.hib,.btn.hib{background:linear-gradient(135deg,#ff5575,#e52c56);border-color:#e52c56}
+button.line,.btn.line{background:#06c755;border-color:#06c755}
+.sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sum div{border:1px solid #d9e7f6;border-radius:16px;padding:11px;background:#edf7ff}
+.sum div:nth-child(2){background:#fff3df;border-color:#ffddb0}
+.sum div:nth-child(3){background:#e9f9ee;border-color:#b9e8c8}
+.sum div:nth-child(4){background:#f3edff;border-color:#d9c7ff}
+.sum b{font-size:1.28rem;color:#122d58}
+.recv{border:1px solid #ffd0d8;background:#fff1f4}
+.collection-progress{background:#effaf2;border:1px solid #b9e8c8;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.collection-progress b{color:#137a3c}
+.progress-track{height:13px;border-radius:999px;background:#d7eadc;overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#078a42);transition:width .2s}
+.member-list{display:grid;grid-template-columns:1fr;gap:0 16px}
+.mrow{padding:11px 0}
+.mname{font-size:1rem}
+.seg button{min-width:43px}
+nav.tabs{border-top:2px solid #b7d8f3;box-shadow:0 -4px 16px #0b4c8015}
+nav.tabs button[aria-current="page"]{color:#0756a6;background:#e6f4ff;font-weight:900}
+nav.tabs button .ic{font-size:1.35rem}
+.banner{border-radius:15px}
+@media(min-width:620px){.member-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow:nth-child(2){border-top:0}}
+@media(max-width:390px){.brand .hib-deco{width:42px;height:42px}.sum b{font-size:1.12rem}.panel{padding:13px}.seg button{padding:5px 9px}}
+
+/* v9-4 かわいい仕上げ */
+body{background:radial-gradient(circle at 12px 12px,#ffd9e2 2.2px,transparent 2.8px) 0 0/34px 34px,linear-gradient(180deg,#e9f7ff 0,#f8fbff 280px,#fdf3f5 100%)}
+.panel{border-radius:24px;border-width:2px}
+.panel h2::before{content:"🌺 "}
+.recv{border:2px dashed #ff9db1;border-radius:18px}
+.recv-chip{display:inline-block;background:var(--hibiscus-soft);color:#a1122a;border-radius:999px;padding:3px 12px}
+.hwho{font-size:1.02rem}
+input,select,textarea{border-radius:14px}
+.toast{border-radius:999px}
+.sum div{border-radius:18px}
+.modal .box{border-radius:22px}
+nav.tabs button[aria-current="page"]{border-radius:14px 14px 0 0}
+button.primary,button.hib,button.line{border-radius:999px}
+
+/* v9-5 もっとかわいく */
+body{font-family:var(--f-head)}
+nav.tabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:2px solid #ffd0da;border-radius:24px;box-shadow:0 10px 30px rgba(161,18,42,.15);background:rgba(255,255,255,.97)}
+nav.tabs .in{border-radius:24px;overflow:hidden}
+nav.tabs button[aria-current="page"]{border-radius:16px}
+button{box-shadow:0 3px 0 #d9e4ee}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #d9e4ee}
+button.primary,.btn.primary{box-shadow:0 4px 0 #0653a3}
+button.primary:active{box-shadow:0 2px 0 #0653a3}
+button.hib,.btn.hib{box-shadow:0 4px 0 #b01e3c}
+button.hib:active{box-shadow:0 2px 0 #b01e3c}
+button.line,.btn.line{box-shadow:0 4px 0 #049e41}
+.seg button,nav.tabs button{box-shadow:none}
+.seg button:active,nav.tabs button:active{transform:none}
+.hitem{background:#fff8fa;border:2px solid #ffe0e8;border-radius:18px;padding:12px}
+.hitem:first-of-type{border-top:2px solid #ffe0e8;padding-top:12px}
+.mrow{background:#f8fcff;border:2px solid #e3f0fa;border-radius:16px;padding:10px 12px;margin-top:8px}
+.mrow:first-child{border-top:2px solid #e3f0fa;margin-top:0}
+.progress-fill{background:repeating-linear-gradient(45deg,#22c55e 0 12px,#1db356 12px 24px)}
+.recv-chip{border:2px solid #ffb3c1;font-size:1.05rem}
+.panel{box-shadow:0 6px 0 #ffe9ef,0 14px 26px rgba(23,76,128,.07)}
+.panel.key{box-shadow:0 6px 0 #d8ecfd,0 14px 26px rgba(22,122,197,.13)}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+
+/* v9-6 沖縄らしさ＆タップ改善 */
+.toast{pointer-events:none}
+button{touch-action:manipulation}
+.wrap{padding-bottom:160px}
+.panel{position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#e0364a 0 20%,#ffc53d 20% 40%,#0a8fa6 40% 60%,#1677b3 60% 80%,#7a4fd0 80% 100%)}
+.hero::before{content:"🌴";position:absolute;top:6px;right:10px;font-size:2.6rem;opacity:.85;pointer-events:none}
+.hero::after{content:"🌺";position:absolute;bottom:6px;left:10px;font-size:1.9rem;opacity:.9;pointer-events:none;z-index:1}
+.minsa{height:10px;background:linear-gradient(90deg,#e0364a 0 18%,#ffc53d 18% 36%,#0a8fa6 36% 54%,#1677b3 54% 72%,#7a4fd0 72% 90%,#e0364a 90% 100%)}
+body{background:radial-gradient(circle at 12px 12px,#ffd9e2 2.2px,transparent 2.8px) 0 0/34px 34px,radial-gradient(circle at 29px 29px,#bfe8f2 2.2px,transparent 2.8px) 0 0/34px 34px,linear-gradient(180deg,#e9f7ff 0,#f8fbff 280px,#fdf3f5 100%)}
+.recv-add-btn{min-height:52px;font-size:1rem}
+
+/* v9-7 凝った沖縄デザイン */
+.hero{background:radial-gradient(circle at 86% 16%,#ffe64b 0 30px,rgba(255,214,74,.45) 31px 48px,transparent 49px),linear-gradient(160deg,#05b8f5 0%,#0875d1 55%,#064b9c 100%)}
+.hero::before{font-size:3.4rem;top:2px}
+.minsa{height:14px;background:repeating-linear-gradient(45deg,#e0364a 0 10px,#ffc53d 10px 20px,#0a8fa6 20px 30px,#ffffff 30px 34px,#1677b3 34px 44px,#7a4fd0 44px 54px)}
+.panel::after{height:9px;background:repeating-linear-gradient(45deg,#e0364a 0 12px,#ffc53d 12px 24px,#0a8fa6 24px 36px,#1677b3 36px 48px,#7a4fd0 48px 60px)}
+.panel h2{border-bottom:3px dotted #ffb3c1;padding-bottom:6px}
+.recv{background:linear-gradient(160deg,#fff5f7,#ffe0ea);border:2px solid #ff9db1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55)}
+button.primary,.btn.primary{background:linear-gradient(135deg,#19a7f5,#0765ce 60%,#054a9e)}
+button.hib,.btn.hib{background:linear-gradient(135deg,#ff6b8a,#e52c56 60%,#c21740)}
+button.line,.btn.line{background:linear-gradient(135deg,#1ee06a,#06c755 60%,#05a847)}
+nav.tabs button[aria-current="page"]{background:linear-gradient(180deg,#e6f4ff,#cfe9ff)}
+.hitem{border-left:6px solid #ff8fab}
+.collection-progress{background:linear-gradient(160deg,#f2fbf4,#e2f6e8)}
+.wrap::after{content:"🌺 🌴 🌊 🌺";display:block;text-align:center;font-size:1.25rem;letter-spacing:.5em;opacity:.8;padding-top:4px}
+body{background:radial-gradient(circle at 50% 0,rgba(10,143,166,.10) 22px,transparent 23px) 0 0/44px 22px,radial-gradient(circle at 50% 0,rgba(10,143,166,.10) 22px,transparent 23px) 22px 11px/44px 22px,radial-gradient(circle at 12px 12px,#ffd9e2 2.2px,transparent 2.8px) 0 0/34px 34px,linear-gradient(180deg,#e9f7ff 0,#f8fbff 280px,#fdf3f5 100%)}
+.brand small{font-size:.95rem}
+.status{border:2px solid #ffd64a}
+
+/* v9-8 夕焼け南国デザイン＆やさしい大きさ */
+body{font-size:17.5px;line-height:1.75;background:radial-gradient(circle at 12px 12px,rgba(224,54,74,.13) 2.4px,transparent 3px) 0 0/36px 36px,linear-gradient(180deg,#fff6e8 0,#fff9f0 300px,#fff6ee 100%)}
+.hint{font-size:.95rem}
+.muted{font-size:.98rem}
+.hero{background:linear-gradient(165deg,#ffb35c 0%,#ff7e5f 42%,#e0364a 78%,#a12c5e 100%)}
+.hero::before{content:"🌺";font-size:3rem}
+.hero::after{content:"🌴"}
+.minsa{background:linear-gradient(90deg,#ffb35c,#ff7e5f,#e0364a,#a12c5e,#7a4fd0)}
+.panel::after{background:linear-gradient(90deg,#ffb35c,#ff7e5f,#e0364a,#a12c5e,#7a4fd0)}
+.panel{border-color:#ffd9c4}
+.panel.key{border-color:#ff9d76;box-shadow:0 6px 0 #ffe3d3,0 14px 26px rgba(224,54,74,.10)}
+button,.btn{min-height:54px}
+button.primary,.btn.primary{background:linear-gradient(135deg,#12b5a5,#0a8fa6 60%,#06637a);box-shadow:0 4px 0 #055263;border-color:#0a8fa6}
+button.primary:active{box-shadow:0 2px 0 #055263}
+.seg button{min-height:52px;font-size:1.05rem;padding:8px 16px}
+input,select{min-height:52px}
+.mem-chip{display:inline-flex;align-items:center;background:rgba(255,255,255,.94);color:#a12c2e;font-weight:800;border-radius:999px;padding:5px 14px;font-size:1rem;box-shadow:0 2px 6px rgba(90,20,40,.18)}
+.help-steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px;font-size:1.02rem}
+nav.tabs{border-color:#ffb59d}
+nav.tabs button[aria-current="page"]{background:linear-gradient(180deg,#fff1e6,#ffe0d1);color:#b23a1e}
+.eyebrow{color:#c2501f}
+.panel h2{color:#7c2d4e;border-bottom-color:#ffc4a3}
+
+/* v9-10 つかいかたを見やすく・閉じやすく */
+.modal .box{max-height:88vh;overflow-y:auto}
+.help-box{position:relative;gap:14px}
+.help-step{display:flex;gap:12px;align-items:flex-start;background:#fff8fa;border:2px solid #ffe0e8;border-radius:16px;padding:12px 14px}
+.help-step b{font-size:1.15rem;display:block}
+.help-step div{font-size:1.02rem}
+.help-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hibiscus);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.help-close-btn{min-height:66px;font-size:1.25rem;border-radius:999px;position:sticky;bottom:0;width:100%}
+.help-x{position:absolute;top:10px;right:10px;width:54px;height:54px;min-height:54px;border-radius:50%;font-size:1.35rem;padding:0;z-index:2}
+
+/* v9-13 履歴を見やすく */
+.hhead{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;padding:6px 0}
+.hno{font-size:1.35rem}
+.hsub{font-size:1rem}
+.hsum{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:1.05rem}
+.hsum b{font-size:1.15rem}
+.pill.bad{background:#ffe9e9;color:#b3261e}
+.hopen{font-weight:800;color:var(--sea-deep);font-size:1.05rem}
+table{font-size:1.02rem}
+td,th{padding:10px 8px}
+.hitem{padding:14px 2px}
+
+/* v9-14 レビュー対応 */
+.pill.info{background:#dff1f6;color:var(--sea-deep)}
+.recv-add-btn{background:#fff;color:var(--sea-deep);border:2px solid var(--sea);box-shadow:0 3px 0 #bcd9e2}
+
+/* v9-16 標準版デザイン：沖縄の海×琉球文化×現代的な可愛さ（チャッピー方針）
+   色：メイン=エメラルドブルー/ターコイズ、背景=白/砂浜クリーム、
+   アクセント=サンセットオレンジ/朱色、文字=濃いネイビー。装飾は控えめに。 */
+:root{--ink:#0f2f46;--muted:#5a7182;--sea:#0aa6a6;--sea-deep:#06707e;--line:#e7dfd2;--hibiscus:#e4572e;--hibiscus-soft:#fdeee6}
+body{background:linear-gradient(180deg,#fdf6e9 0,#fffdf7 320px,#fdf8ee 100%)}
+.hero{background:linear-gradient(165deg,#0bb5a0 0%,#06a8c0 55%,#04809a 100%)}
+.hero::before{content:"🌺";font-size:2.2rem;opacity:.85}
+.hero::after{content:""}
+.minsa{height:8px;background:linear-gradient(90deg,#e4572e 0 18%,#f2a03d 18% 36%,#f7d154 36% 50%,#0aa6a6 50% 68%,#04809a 68% 86%,#e4572e 86% 100%)}
+.panel{border-color:#e9e0cd;box-shadow:0 6px 0 #f3ead6,0 14px 26px rgba(15,47,70,.07)}
+.panel::after{height:6px;background:linear-gradient(90deg,#e4572e 0 18%,#f2a03d 18% 36%,#f7d154 36% 50%,#0aa6a6 50% 68%,#04809a 68% 86%,#e4572e 86% 100%)}
+.panel.key{border-color:#0aa6a6;box-shadow:0 6px 0 #d3efec,0 14px 26px rgba(6,112,126,.12)}
+.panel h2{color:var(--ink);border-bottom-color:#bfe6e4}
+.eyebrow{color:var(--sea-deep)}
+button.primary,.btn.primary{background:linear-gradient(135deg,#0bb5a0,#04809a);border-color:#07908c;box-shadow:0 4px 0 #056a74}
+button.primary:active,.btn.primary:active{box-shadow:0 2px 0 #056a74}
+button.hib,.btn.hib{background:linear-gradient(135deg,#ffa04d,#f2703a);border-color:#f2703a;box-shadow:0 4px 0 #c85a24}
+button.hib:active,.btn.hib:active{box-shadow:0 2px 0 #c85a24}
+.recv{background:linear-gradient(160deg,#fffaf2,#fdeee0);border:2px solid #f5b98a;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55)}
+.recv-chip{background:#fdeee0;color:#9a4a12;border:2px solid #f5b98a}
+.hitem{background:#fffdf8;border:2px solid #eee5d3;border-left:6px solid #0aa6a6}
+.hitem:first-of-type{border-top:2px solid #eee5d3}
+.mrow{background:#fffdf8;border-color:#eee5d3}
+.mrow:first-child{border-top-color:#eee5d3}
+.help-step{background:#f4fbfb;border-color:#cdeae8}
+.mem-chip{color:var(--sea-deep)}
+nav.tabs{border-color:#bfe6e4}
+nav.tabs button[aria-current="page"]{background:linear-gradient(180deg,#e6f7f5,#d2efec);color:var(--sea-deep)}
+.wrap::after{content:"🌺 🌊 🌺"}
+
+/* v9-17 下のボタン（タブバー）を小さく */
+nav.tabs{left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));border-radius:18px}
+nav.tabs .in{border-radius:18px}
+nav.tabs button{min-height:48px;font-size:.72rem;padding:3px 1px}
+nav.tabs .ic{font-size:1.1rem;line-height:1.1}
+.wrap{padding-bottom:116px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* v9-18 無駄なスペースを詰めて、全タブを使いやすく */
+.scene{height:64px}
+.hero-in{padding-top:10px;padding-bottom:46px;gap:8px}
+.brand{justify-content:flex-start;gap:8px}
+.brand h1{font-size:1.6rem;letter-spacing:.06em;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(6,60,90,.25)}
+.brand svg{width:44px;height:44px}
+.brand small{font-size:.78rem;opacity:.92}
+.gsel{padding:6px;border-radius:12px}
+.gsel select{min-height:44px}
+.mem-chip{font-size:.9rem;padding:3px 11px}
+.wrap{gap:10px;padding-top:10px}
+.panel{padding:11px;gap:9px}
+.grid2{gap:8px}
+label.f{gap:2px}
+.sum div{padding:7px 10px}
+.recv{padding:10px}
+.hitem{padding:10px 2px}
+.mrow{padding:8px 10px}
+.banner{padding:9px 11px}
+td,th{padding:7px 6px}
+button,.btn{min-height:50px}
+.seg button{min-height:48px;padding:6px 13px}
+.modal .box{padding:14px;gap:9px}
+.panel h2{padding-bottom:4px}
+
+/* v9-19 下のバーを画面の下端にくっつける（下の隙間を消す） */
+nav.tabs{left:0;right:0;bottom:0;border:none;border-top:2px solid #bfe6e4;border-radius:0}
+nav.tabs .in{border-radius:0}
+.wrap{padding-bottom:88px}
+.toast{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='moaicho.v8.data', PREV='moaicho.v8.prev', PRE_RESTORE='moaicho.v8.before-restore', LASTBK='moaicho.v8.lastbackup';
+var APPV=8; /* データ形式のバージョン。画面表示の版数（v9-22）とは別物。保存キーの v8 は既存データ互換のため変更しない */
+var isLineBrowser=/\bLine\//i.test(navigator.userAgent||'');
+
+function h(t,p,c){var e=document.createElement(t);if(p)for(var k in p){var v=p[k];if(v==null||v===false)continue;
+  if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+  else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}
+  (c||[]).forEach(function(x){if(x==null||x===false)return;e.appendChild(typeof x==='string'||typeof x==='number'?document.createTextNode(String(x)):x)});return e}
+function uid(p){return (p||'x')+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function yen(n){return (Math.round(Number(n)||0)).toLocaleString('ja-JP')+'円'}
+function num(v,d){var n=Number(String(v).replace(/[^\d.\-]/g,''));return isFinite(n)&&String(v).trim()!==''?n:(d==null?0:d)}
+var WD='日月火水木金土';
+function fmtDate(s){if(!s)return '日付なし';var d=new Date(s+'T00:00:00');if(isNaN(d))return s;return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日('+WD[d.getDay()]+')'}
+function ymText(s){if(!s)return '年月なし';var m=String(s).match(/^(\d{4})-(\d{2})/);return m?Number(m[1])+'年'+Number(m[2])+'月':'年月なし'}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function stamp(d){d=d||new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+function emptyDB(){return {app:'moaicho',schema:APPV,groups:[],currentGroupId:null,savedAt:null}}
+function newGroup(name){return {id:uid('g'),name:name||'新しい模合',kakekin:10000,receiverPays:true,
+  basho:{mode:'per_person',amount:1000,round:100},place:'',rules:'',members:[],rounds:[],createdAt:new Date().toISOString()}}
+function newRound(g){var last=g.rounds.length?Math.max.apply(null,g.rounds.map(function(r){return r.no||0})):0;
+  return {id:uid('r'),no:last+1,date:today(),place:g.place||'',memo:'',status:'draft',receivers:[],attend:{},pay:{},bashoOverride:'',bashoModeOverride:'',snapshot:null,savedAt:null}}
+var BASHO_MODES=[
+  ['none','場代なし'],
+  ['per_person','参加者1人あたり 定額（掛金とは別に集める）'],
+  ['per_kuchi','1口あたり 定額（掛金とは別に集める）'],
+  ['split','場代の総額を 参加者で割る（掛金とは別に集める）'],
+  ['deduct','受取額から 場代の総額を差し引く']
+];
+function bashoLabel(m){for(var i=0;i<BASHO_MODES.length;i++)if(BASHO_MODES[i][0]===m)return BASHO_MODES[i][1];return m}
+
+function normalize(db){
+  if(!db||typeof db!=='object')db=emptyDB();
+  if(!Array.isArray(db.groups))db.groups=[];
+  db.app='moaicho';db.schema=APPV;
+  db.groups.forEach(function(g){
+    if(!g.id)g.id=uid('g');if(!g.name)g.name='模合';
+    g.kakekin=num(g.kakekin,0);if(g.receiverPays===undefined)g.receiverPays=true;
+    if(!g.basho)g.basho={mode:'none',amount:0,round:1};
+    if(g.rules==null)g.rules='';
+    g.basho.amount=num(g.basho.amount,0);g.basho.round=num(g.basho.round,1)||1;
+    if(!Array.isArray(g.members))g.members=[];
+    g.members.forEach(function(m){if(!m.id)m.id=uid('m');m.kuchi=num(m.kuchi,1);if(m.kuchi<=0)m.kuchi=1;m.removed=!!m.removed;if(m.phone==null)m.phone='';if(m.address==null)m.address='';});
+    if(!Array.isArray(g.rounds))g.rounds=[];
+    g.rounds.forEach(function(r){
+      if(!r.id)r.id=uid('r');if(!Array.isArray(r.receivers))r.receivers=[];
+      r.receivers.forEach(function(rv){rv.handed=!!rv.handed});
+      if(!r.attend)r.attend={};if(!r.pay)r.pay={};if(!r.status)r.status='draft';
+      if(r.bashoOverride==null)r.bashoOverride='';
+      if(r.bashoModeOverride==null)r.bashoModeOverride='';
+    });
+  });
+  if(!db.groups.some(function(g){return g.id===db.currentGroupId}))db.currentGroupId=db.groups[0]?db.groups[0].id:null;
+  return db;
+}
+
+var store={ok:null,at:null,err:'',blocked:false,persisted:null,loadNote:''};
+function lsGet(k){return window.localStorage.getItem(k)}
+function explain(e){
+  var n=e&&e.name||'',m=e&&e.message||String(e);
+  if(n==='QuotaExceededError'||/quota/i.test(m))return '端末のブラウザ保存容量がいっぱいです（'+n+'）。古い模合を削除するか、バックアップを書き出してから整理してください。';
+  if(n==='SecurityError'||/denied|security|insecure/i.test(m))return 'このブラウザ・開き方では保存が禁止されています（'+n+'）。シークレットモードや、ファイルアプリから直接開いた場合に起きます。下の「Androidでの開き方」を確認してください。';
+  if(/verify/.test(m))return '書き込んだ内容を読み戻したら一致しませんでした。もう一度保存してください。続く場合はバックアップを書き出してください。';
+  return '保存できませんでした：'+n+' '+m;
+}
+function load(){
+  var raw=null;
+  try{raw=lsGet(KEY)}catch(e){store.blocked=true;store.ok=false;store.err=explain(e);return {db:emptyDB(),fresh:true}}
+  if(raw==null)return {db:emptyDB(),fresh:true};
+  try{return {db:normalize(JSON.parse(raw)),fresh:false}}
+  catch(e){
+    store.ok=false;store.blocked=true;store.corruptRaw=raw;
+    store.err='保存データが読み込めませんでした（形式エラー）。データを守るため自動保存を止めています。「バックアップ」で「1つ前の保存に戻す」を試すか、内容をコピーして保管してください。';
+    return {db:emptyDB(),fresh:false};
+  }
+}
+function save(reason){
+  if(store.blocked){render();return false}
+  db.savedAt=new Date().toISOString();
+  var json=JSON.stringify(db);
+  try{
+    var old=lsGet(KEY);
+    if(old&&old!==json){try{window.localStorage.setItem(PREV,old)}catch(_){}}
+    window.localStorage.setItem(KEY,json);
+    var back=lsGet(KEY);
+    if(back!==json)throw new Error('verify mismatch');
+    store.ok=true;store.at=new Date();store.err='';
+    askPersist();
+    render();return true;
+  }catch(e){store.ok=false;store.err=explain(e);render();return false}
+}
+var askedPersist=false;
+function askPersist(){if(askedPersist)return;askedPersist=true;
+  try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(p){store.persisted=true;return}return navigator.storage.persist().then(function(r){store.persisted=r;render()})}).catch(function(){})}}catch(_){}}
+
+function activeMembers(g){return g.members.filter(function(m){return !m.removed})}
+function ceilTo(x,u){u=u||1;return Math.ceil(x/u-1e-9)*u}
+function bashoModeFor(g,r){return (r.bashoModeOverride&&r.bashoModeOverride!=='')?r.bashoModeOverride:g.basho.mode}
+function bashoAmountFor(g,r){return (r.bashoOverride!==''&&r.bashoOverride!=null)?num(r.bashoOverride,0):g.basho.amount}
+function calc(g,r){
+  var snap=r.snapshot?r.snapshot:null;
+  var K=snap?snap.kakekin:g.kakekin;
+  var mode=snap?snap.basho.mode:bashoModeFor(g,r);
+  var bAmt=snap?snap.basho.amount:bashoAmountFor(g,r);
+  var unit=snap?snap.basho.round:g.basho.round;
+  var rp=snap?snap.receiverPays:g.receiverPays;
+  var mem=snap?snap.members:activeMembers(g).map(function(m){return {id:m.id,name:m.name,kuchi:m.kuchi}});
+  var memMap={};g.members.forEach(function(m){memMap[m.id]=m});
+  var ids={};mem.forEach(function(m){ids[m.id]=m});
+  var recv=r.receivers.filter(function(x){return !!(ids[x.memberId]||memMap[x.memberId])});
+  var recvK=recv.reduce(function(a,x){return a+num(x.kuchi,1)},0);
+  var att=mem.filter(function(m){return r.attend[m.id]!==false});
+  var splitShare=(mode==='split'&&att.length)?ceilTo(bAmt/att.length,unit):0;
+  var rows=mem.map(function(m){
+    var rk=recv.filter(function(x){return x.memberId===m.id}).reduce(function(a,x){return a+num(x.kuchi,1)},0);
+    var payK=rp?m.kuchi:Math.max(0,m.kuchi-rk);
+    var a=r.attend[m.id]!==false;var b=0;
+    if(a){if(mode==='per_person')b=bAmt;else if(mode==='per_kuchi')b=bAmt*m.kuchi;else if(mode==='split')b=splitShare}
+    return {id:m.id,name:m.name,kuchi:m.kuchi,attend:a,kake:K*payK,basho:b,due:K*payK+b,status:r.pay[m.id]||'unpaid',recvK:rk}
+  });
+  var pot=rows.reduce(function(a,x){return a+x.kake},0);
+  var bashoCollect=rows.reduce(function(a,x){return a+x.basho},0);
+  var deduct=mode==='deduct'?bAmt:0;
+  var recvRows=recv.map(function(x){
+    var k=num(x.kuchi,1);
+    var rName=(ids[x.memberId]&&ids[x.memberId].name)||(memMap[x.memberId]&&memMap[x.memberId].name)||'（不明）';
+    var gross=recvK?Math.round(pot*k/recvK):0, ded=recvK?Math.round(deduct*k/recvK):0, comp=gross-ded;
+    var act=(x.actual!==''&&x.actual!=null)?num(x.actual,comp):comp;
+    return {memberId:x.memberId,name:rName,kuchi:k,handed:true,gross:gross,deduct:ded,computed:comp,actual:act,manual:(x.actual!==''&&x.actual!=null)}
+  });
+  var dueTotal=rows.reduce(function(a,x){return a+x.due},0);
+  var paidTotal=rows.filter(function(x){return x.status==='paid'}).reduce(function(a,x){return a+x.due},0);
+  return {K:K,mode:mode,bAmt:bAmt,unit:unit,rp:rp,mem:mem,rows:rows,att:att.length,splitShare:splitShare,
+    pot:pot,bashoCollect:bashoCollect,bashoDiff:mode==='split'?bashoCollect-bAmt:0,deduct:deduct,recvRows:recvRows,recvK:recvK,
+    totalK:mem.reduce(function(a,m){return a+m.kuchi},0),dueTotal:dueTotal,paidTotal:paidTotal,
+    unpaid:rows.filter(function(x){return x.status==='unpaid'}),later:rows.filter(function(x){return x.status==='later'}),
+    paidN:rows.filter(function(x){return x.status==='paid'}).length}
+}
+function receivedKuchi(g,mid,exceptRoundId){var n=0;g.rounds.forEach(function(r){if(r.id===exceptRoundId)return;r.receivers.forEach(function(x){if(x.memberId===mid)n+=num(x.kuchi,1)})});return n}
+
+function roundText(g,r){
+  var c=calc(g,r);var L=['【'+g.name+'】第'+r.no+'回'+(r.status==='saved'?'':'（記録中）'),'📅 '+fmtDate(r.date)+(r.place?'　📍'+r.place:'')];
+  L.push('掛金：1口 '+yen(c.K)+' × '+c.totalK+'口');
+  if(c.mode!=='none')L.push('場代：'+bashoText(c));
+  if(c.recvRows.length){
+    c.recvRows.forEach(function(x){
+      var st=x.handed?'受取済':'受取予定';
+      L.push('🌺 受取（'+st+'）：'+x.name+'（'+x.kuchi+'口）'+yen(x.actual));
+    });
+  }else L.push('🌺 受取：未定');
+  L.push('集金：'+c.paidN+'/'+c.rows.length+'人　'+yen(c.paidTotal)+' / '+yen(c.dueTotal));
+  if(c.unpaid.length)L.push('未払い：'+c.unpaid.map(function(x){return x.name}).join('、'));
+  if(c.later.length)L.push('後日払い：'+c.later.map(function(x){return x.name}).join('、'));
+  if(!c.unpaid.length&&!c.later.length)L.push('全員 集金済み 🙌');
+  if(r.memo)L.push('メモ：'+r.memo);
+  return L.join('\n');
+}
+function bashoText(c){
+  if(c.mode==='per_person')return '参加者1人 '+yen(c.bAmt);
+  if(c.mode==='per_kuchi')return '1口 '+yen(c.bAmt);
+  if(c.mode==='split')return '総額 '+yen(c.bAmt)+' ÷ '+c.att+'人 ＝ 1人 '+yen(c.splitShare);
+  if(c.mode==='deduct')return '総額 '+yen(c.bAmt)+'（受取額から差し引き）';
+  return 'なし';
+}
+function historyText(g){
+  var rs=g.rounds.filter(function(r){return r.status==='saved'}).sort(function(a,b){return a.no-b.no});
+  var L=['【'+g.name+'】これまでの記録'];
+  rs.forEach(function(r){
+    var c=calc(g,r);
+    var recvStr=c.recvRows.map(function(x){return x.name+(x.handed?'[受取済]':'[受取予定]')}).join('・')||'未定';
+    L.push('第'+r.no+'回 '+fmtDate(r.date)+' 受取：'+recvStr+' '+(c.unpaid.length||c.later.length?'未収'+(c.unpaid.length+c.later.length)+'人':'✓'));
+  });
+  if(!rs.length)L.push('（まだ記録がありません）');
+  return L.join('\n');
+}
+function shareRow(text,label){
+  return h('div',{class:'row'},[
+    h('a',{class:'btn line grow',href:'https://line.me/R/share?text='+encodeURIComponent(text),target:'_blank',rel:'noopener'},[label||'LINEで送る']),
+    h('button',{type:'button',onclick:function(e){copyText(text,e.currentTarget)}},['文をコピー'])]);
+}
+function copyText(text,btn){
+  function fallback(){var t=h('textarea',{value:text,style:'position:fixed;top:0;left:0;opacity:0'});document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();
+    if(ok)toast('コピーしました');else{showText('コピーできませんでした。下の文を長押しで選んでコピーしてください。',text)}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('コピーしました')},fallback)}else fallback()}catch(_){fallback()}
+}
+
+var modal=null,toastMsg='',toastT=null;
+function ask(msg,ok,cb,danger){modal={msg:msg,ok:ok,cb:cb,danger:danger};render()}
+function showText(msg,text){modal={msg:msg,text:text};render()}
+function toast(m){toastMsg=m;clearTimeout(toastT);render();toastT=setTimeout(function(){toastMsg='';render()},2600)}
+
+var loaded=load(),db=loaded.db;
+var ui={tab:'now',open:{},restore:null,backupText:'',legacy:null,newGroupName:''};
+function G(){return db.groups.find(function(g){return g.id===db.currentGroupId})||null}
+function change(){save()}
+function draftOf(g){var d=g.rounds.filter(function(r){return r.status==='draft'});return d.length?d[d.length-1]:null}
+
+var root=document.getElementById('root');
+function render(){
+  var y=window.scrollY,act=document.activeElement&&document.activeElement.id;
+  root.textContent='';
+  root.appendChild(hero());
+  root.appendChild(h('div',{class:'minsa','aria-hidden':'true'}));
+  var w=h('main',{class:'wrap'});
+  banners(w);
+  var g=G();
+  if(!g&&ui.tab!=='backup'&&ui.tab!=='settings'){welcome(w)}
+  else if(ui.tab==='now')tabNow(w,g);
+  else if(ui.tab==='hist')tabHist(w,g);
+  else if(ui.tab==='mem')tabMem(w,g);
+  else if(ui.tab==='ledger')tabLedger(w,g);
+  else if(ui.tab==='settings')tabSettings(w,g);
+  else tabBackup(w);
+  root.appendChild(w);
+  root.appendChild(tabs());
+  if(modal)root.appendChild(modalView());
+  if(toastMsg)root.appendChild(h('div',{class:'toast',role:'status',text:toastMsg}));
+  window.scrollTo(0,y);
+  if(act){var el=document.getElementById(act);if(el&&el.focus)try{el.focus({preventScroll:true})}catch(_){}}
+}
+function hero(){
+  var st=store.blocked?h('span',{class:'status bad',id:'save-status'},['⚠ 保存できません'])
+    :store.ok===false?h('span',{class:'status bad',id:'save-status'},['⚠ 保存に失敗'])
+    :store.ok?h('span',{class:'status',id:'save-status'},['✓ 端末に保存済み '+stamp(store.at).slice(-8)])
+    :h('span',{class:'status wait',id:'save-status'},[loaded.fresh?'まだ保存データなし':'保存データを読み込みました']);
+  var sel=db.groups.length?h('select',{id:'group-select','aria-label':'模合をえらぶ',onchange:function(e){db.currentGroupId=e.target.value;ui.open={};change()}},
+    db.groups.map(function(x){return h('option',{value:x.id,selected:x.id===db.currentGroupId?true:null,text:x.name})})):null;
+  return h('header',{class:'hero'},[sceneSVG(),h('div',{class:'hero-in'},[
+    h('div',{class:'brand'},[shisaSVG(),h('div',{},[h('h1',{text:'模合帳'}),h('small',{text:'v9-22 ・ 管理者専用ローカル保存'})])]),
+    h('div',{class:'gsel'},[sel,h('button',{type:'button',class:'small',onclick:function(){ui.tab='settings';render();setTimeout(function(){var e=document.getElementById('ng-name');if(e)e.focus()},0)}},['＋ 模合を追加'])]),
+    h('div',{class:'row'},[st,h('button',{type:'button',class:'small',id:'help-btn',onclick:function(){modal={help:true};render()}},['？ つかいかた'])]),
+    (function(){var g=G();if(!g)return null;var act=activeMembers(g);if(!act.length)return null;var tk=act.reduce(function(a,m){return a+m.kuchi},0);return h('div',{},[h('span',{class:'mem-chip',text:'👥 メンバー '+act.length+'名 ・ 合計 '+tk+'口'})])})()
+    ])]);
+}
+function svg(str){var d=document.createElement('div');d.innerHTML=str;return d.firstChild}
+function sceneSVG(){return svg('<svg class="scene" viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true">'
+ +'<circle cx="640" cy="34" r="22" fill="#ffd95a"/><circle cx="640" cy="34" r="32" fill="#ffd95a" opacity=".25"/>'
+ +'<g fill="#fff" opacity=".85"><ellipse cx="120" cy="30" rx="34" ry="10"/><ellipse cx="145" cy="24" rx="22" ry="10"/><ellipse cx="420" cy="20" rx="28" ry="8"/></g>'
+ +'<path d="M0 70 Q60 58 120 70 T240 70 T360 70 T480 70 T600 70 T720 70 V120 H0Z" fill="#41b6d6"/>'
+ +'<path d="M0 84 Q60 74 120 84 T240 84 T360 84 T480 84 T600 84 T720 84 V120 H0Z" fill="#0a8fa6"/>'
+ +'<path d="M0 98 Q60 90 120 98 T240 98 T360 98 T480 98 T600 98 T720 98 V120 H0Z" fill="#06637a"/>'
+ +'<path d="M0 100 Q60 92 120 100 T240 100 T360 100 T480 100 T600 100 T720 100" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>'
+ +'<path d="M0 108 Q80 102 180 110 L180 120 L0 120Z" fill="#fff1cf"/><path d="M540 112 Q640 100 720 104 V120 H540Z" fill="#fff1cf"/>'
+ +hibiscus(70,92,1)+hibiscus(668,96,.8)
+ +'</svg>')}
+function hibiscus(x,y,s){var p='';for(var i=0;i<5;i++)p+='<ellipse cx="0" cy="-11" rx="8" ry="11" transform="rotate('+(i*72)+')" fill="#e0364a"/>';
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'+p+'<circle r="5" fill="#a3122a"/><line x1="0" y1="0" x2="8" y2="-16" stroke="#ffc53d" stroke-width="2.5"/><circle cx="8" cy="-17" r="2.6" fill="#ffc53d"/></g>'}
+function shisaSVG(){return svg('<svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">'
+ +'<g fill="#d2652b">'+[0,30,60,90,120,150,180,210,240,270,300,330].map(function(a){var r=a*Math.PI/180;return '<circle cx="'+(32+22*Math.cos(r)).toFixed(1)+'" cy="'+(34+22*Math.sin(r)).toFixed(1)+'" r="8"/>'}).join('')+'</g>'
+ +'<circle cx="32" cy="34" r="19" fill="#f2a65a"/>'
+ +'<circle cx="24" cy="29" r="5.5" fill="#fff"/><circle cx="40" cy="29" r="5.5" fill="#fff"/><circle cx="25" cy="30" r="2.8" fill="#12344a"/><circle cx="39" cy="30" r="2.8" fill="#12344a"/>'
+ +'<path d="M18 23 Q24 18 29 22 M35 22 Q40 18 46 23" stroke="#8a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+ +'<ellipse cx="32" cy="37" rx="6" ry="4" fill="#8a3412"/>'
+ +'<path d="M21 43 Q32 52 43 43 Q32 47 21 43Z" fill="#a3122a" stroke="#8a3412" stroke-width="1.5"/>'
+ +'<path d="M24 44 l2 3 2-3 M36 44 l2 3 2-3" fill="#fff"/>'
+ +'</svg>')}
+function banners(w){
+  if(isLineBrowser){
+    w.appendChild(h('div',{class:'banner err',role:'alert'},[
+      h('b',{text:'LINE内ブラウザで開いています。'}),
+      ' LINE内ブラウザはChromeと保存領域が分かれるため、管理作業は右上のメニュー等から「ブラウザで開く（Chrome）」に切り替えて行ってください。'
+    ]));
+  }
+  if(store.blocked||store.ok===false){
+    var b=h('div',{class:'banner err',role:'alert'},[h('b',{text:'保存できていません。'}),' '+store.err]);
+    if(!store.blocked)b.appendChild(h('div',{class:'row',style:'margin-top:8px'},[h('button',{type:'button',class:'hib',onclick:function(){if(save())toast('保存しました')}},['もう一度 保存する'])]));
+    w.appendChild(b);
+  }
+  var g=G();
+  if(g&&g.sample)w.appendChild(h('div',{class:'banner'},['いま表示しているのは「見本」の模合です。本番は「＋ 模合を追加」から作ってください。見本は 設定 → この模合を削除 で消せます。']));
+}
+function welcome(w){
+  w.appendChild(h('section',{class:'panel key welcome'},[
+    h('div',{class:'row'},[svg('<svg class="hib-deco" viewBox="-30 -30 60 60" aria-hidden="true">'+hibiscus(0,4,1.9)+'</svg>'),h('h2',{text:'はいさい！ 模合帳へ ようこそ'})]),
+    h('p',{style:'margin:0',text:'模合ごとに、掛金・場代・メンバー・毎回の集金と受取人を記録します。入力した内容は この端末のブラウザに自動で保存されます。'}),
+    h('div',{class:'row'},[
+      h('button',{type:'button',class:'primary grow',onclick:function(){ui.tab='settings';render();setTimeout(function(){var e=document.getElementById('ng-name');if(e)e.focus()},0)}},['＋ 新しい模合をつくる']),
+      h('button',{type:'button',class:'grow',onclick:makeSample},['見本で ためしてみる'])]),
+    h('p',{class:'hint',text:'前のバージョンのバックアップがある場合は、下の「保存」タブから復元できます。'})]));
+}
+function makeSample(){
+  var g=newGroup('見本：ゆいまーる模合');g.sample=true;g.kakekin=10000;g.basho={mode:'split',amount:15000,round:100};g.place='居酒屋 なんくる';
+  ['金城','比嘉','大城','宮城','新垣','玉城'].forEach(function(n,i){g.members.push({id:uid('m'),name:n+'さん',kuchi:i===0?2:1,removed:false})});
+  var r=newRound(g);r.receivers=[{memberId:g.members[1].id,kuchi:1,actual:'',handed:true}];g.members.slice(0,4).forEach(function(m){r.pay[m.id]='paid'});g.rounds.push(r);
+  db.groups.push(g);db.currentGroupId=g.id;ui.tab='now';change();
+}
+
+function tabNow(w,g){
+  var r=draftOf(g);
+  if(!activeMembers(g).length){
+    w.appendChild(h('section',{class:'panel key'},[h('h2',{text:'まずメンバーを登録しましょう'}),h('p',{style:'margin:0',class:'muted',text:'「名簿」タブで名前と口数を入れると、集金の記録を始められます。'}),
+      h('button',{type:'button',class:'primary',onclick:function(){ui.tab='mem';render()}},['メンバーを登録する'])]));return;
+  }
+  if(!r){
+    var saved=g.rounds.filter(function(x){return x.status==='saved'}).length;
+    w.appendChild(h('section',{class:'panel key'},[h('div',{class:'eyebrow',text:g.name}),h('h2',{text:saved?'第'+saved+'回まで 記録ずみ':'記録はまだありません'}),
+      h('p',{style:'margin:0',class:'muted',text:'模合の日になったら、新しい回を始めて集金を記録します。'}),
+      h('button',{type:'button',class:'primary',id:'start-round',onclick:function(){g.rounds.push(newRound(g));change()}},['第'+(nextNo(g))+'回を はじめる'])]));
+    return;
+  }
+  roundEditor(w,g,r);
+}
+function nextNo(g){return (g.rounds.length?Math.max.apply(null,g.rounds.map(function(r){return r.no||0})):0)+1}
+function roundEditor(w,g,r){
+  var c=calc(g,r);
+  var p=h('section',{class:'panel key',id:'round-'+r.id});
+  var attN=c.rows;
+  var kuchiTot=c.rows.reduce(function(a,x){return a+x.kuchi},0);
+  p.appendChild(h('div',{class:'row between'},[h('div',{},[h('div',{class:'eyebrow',text:g.name+'　記録中'}),h('h2',{class:'num',text:'第'+r.no+'回'}),h('div',{style:'margin-top:4px'},[h('span',{class:'pill info',text:'👥 この回 '+attN.length+'人 ・ 合計 '+kuchiTot+'口'})])]),
+    h('span',{class:'pill '+(c.unpaid.length?'warn':c.later.length?'later':'ok'),text:c.unpaid.length?'未払い '+c.unpaid.length+'人':c.later.length?'後日払い '+c.later.length+'人':'全員 集金済み'})]));
+  p.appendChild(h('div',{class:'grid2'},[
+    h('label',{class:'f'},['開催日',h('input',{type:'date',id:'r-date',value:r.date,onchange:function(e){r.date=e.target.value;change()}})]),
+    h('label',{class:'f'},['場所',h('input',{type:'text',id:'r-place',value:r.place,placeholder:'お店・家など',onchange:function(e){r.place=e.target.value.trim();change()}})])
+  ]));
+  if(r.snapshot){
+    p.appendChild(h('p',{class:'hint',text:'この回は 当時の設定（掛金・場代・メンバー）のままで計算しています。'}));
+  }else if(ui.beditRound!==r.id&&r.bashoModeOverride===''&&r.bashoOverride===''){
+    p.appendChild(h('div',{class:'row'},[h('button',{type:'button',class:'small',id:'r-bedit',onclick:function(){ui.beditRound=r.id;render()}},['今回だけ場代を変える']),h('span',{class:'hint',text:'今は模合の設定：'+bashoLabel(g.basho.mode)+(g.basho.mode!=='none'?' '+yen(g.basho.amount):'')})]));
+  }else{
+    p.appendChild(h('div',{class:'grid2'},[
+      h('label',{class:'f'},['今回の場代方式',
+        h('select',{id:'r-bmode',onchange:function(e){r.bashoModeOverride=e.target.value;change()}},
+          [h('option',{value:'',selected:r.bashoModeOverride===''?true:null,text:'模合設定を使う（'+bashoLabel(g.basho.mode)+'）'})].concat(
+            BASHO_MODES.map(function(m){return h('option',{value:m[0],selected:r.bashoModeOverride===m[0]?true:null,text:m[1]})})
+          ))]),
+      c.mode!=='none'?h('label',{class:'f'},['今回の場代額（空＝設定の '+yen(g.basho.amount)+'）',
+        h('input',{type:'number',id:'r-basho',inputmode:'numeric',min:'0',value:r.bashoOverride,placeholder:String(g.basho.amount),onchange:function(e){r.bashoOverride=e.target.value===''?'':Math.max(0,num(e.target.value,0));change()}})]):null
+    ]));
+  }
+  if(c.mode==='split'&&c.att===0)p.appendChild(h('p',{class:'hint',style:'color:#b3261e;font-weight:700',text:'⚠ 全員欠席のため、場代が集まりません'}));
+
+  var rv=h('div',{class:'recv'},[h('div',{class:'row between'},[h('h3',{text:'🌺 受取人'}),h('span',{class:'muted num',text:'受取口数 合計 '+c.recvK+'口'})])]);
+  if(!c.recvRows.length){
+    rv.appendChild(h('div',{class:'muted',text:'まだ決まっていません。下で選んでください。'}));
+    var prevRound=null;g.rounds.forEach(function(x){if(x!==r&&x.status==='saved'&&x.receivers.length&&(!prevRound||(x.no||0)>(prevRound.no||0)))prevRound=x});
+    if(prevRound){var pc=calc(g,prevRound);rv.appendChild(h('div',{class:'hint',text:'前回（第'+prevRound.no+'回）の受取人：'+pc.recvRows.map(function(x){return x.name}).join('・')}))}
+  }
+  c.recvRows.forEach(function(x){
+    var src=r.receivers.find(function(y){return y.memberId===x.memberId});
+    var m=g.members.find(function(y){return y.id===x.memberId});var got=receivedKuchi(g,x.memberId,r.id);
+    rv.appendChild(h('div',{style:'display:flex;flex-direction:column;gap:6px;border-top:1px solid #f6c3c9;padding-top:8px'},[
+      h('div',{class:'row between'},[
+        h('div',{class:'row',style:'gap:6px'},[
+          h('span',{class:'who',text:x.name}),
+          h('span',{class:'pill '+(x.handed?'ok':'later'),text:x.handed?'受取済':'受取予定'})
+        ]),
+        h('div',{class:'row',style:'gap:6px'},[
+          h('button',{type:'button',class:'small danger',onclick:function(){r.receivers=r.receivers.filter(function(y){return y!==src});change()}},['外す'])
+        ])
+      ]),
+      h('div',{class:'muted',text:'この人の口数 '+(m?m.kuchi:'?')+'口 ／ これまでの受取 '+got+'口'+(m&&got+x.kuchi>m.kuchi?'　⚠ 口数より多く受け取ることになります':'')}),
+      h('div',{class:'grid2'},[
+        h('label',{class:'f'},['今回の受取口数',h('input',{type:'number',id:'rk-'+x.memberId,inputmode:'decimal',min:'0.5',step:'0.5',value:x.kuchi,onchange:function(e){if(src){src.kuchi=Math.max(0.5,num(e.target.value,1));change()}}})]),
+        h('label',{class:'f'},['実際の受取額（空なら計算どおり）',h('input',{type:'number',id:'ra-'+x.memberId,inputmode:'numeric',min:'0',value:src?src.actual:'',placeholder:String(x.computed),onchange:function(e){if(src){src.actual=e.target.value===''?'':Math.max(0,num(e.target.value,0));change()}}})])]),
+      h('div',{class:'num'},['計算上の受取額 ',h('b',{text:yen(x.computed)}),x.deduct?h('span',{class:'muted',text:'（掛金 '+yen(x.gross)+' − 場代 '+yen(x.deduct)+'）'}):null,
+        x.manual?h('div',{},['実際の受取額 ',h('b',{text:yen(x.actual)}),' ',h('span',{class:'pill '+(x.actual===x.computed?'ok':'later'),text:x.actual===x.computed?'計算と一致':'差額 '+(x.actual-x.computed>0?'+':'')+yen(x.actual-x.computed)})]):null])]));
+  });
+  var already={};r.receivers.forEach(function(x){already[x.memberId]=1});
+  var cand=activeMembers(g).filter(function(m){return !already[m.id]&&receivedKuchi(g,m.id,r.id)<m.kuchi});
+  var doneN=activeMembers(g).filter(function(m){return !already[m.id]&&receivedKuchi(g,m.id,r.id)>=m.kuchi}).length;
+  if(r.receivers.length===1)rv.appendChild(h('p',{class:'hint',text:'受取人は通常1人です。複数人が受け取る場合は「追加」を押してください。'}));
+  if(cand.length){rv.appendChild(h('div',{class:'muted',text:'タップで 受取人を追加できます：'}));
+    rv.appendChild(h('div',{class:'row'},cand.map(function(m){var got=receivedKuchi(g,m.id,r.id);return h('button',{type:'button',class:'hib recv-add-btn','data-mid':m.id,onclick:function(){r.receivers.push({memberId:m.id,kuchi:1,actual:'',handed:true});change();toast(m.name+' を 受取人にしました');if(!c.unpaid.length&&!c.later.length)setTimeout(function(){var b=document.getElementById('confirm-round');if(b){try{b.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){} try{b.focus()}catch(_){}}},80)}},['＋ '+m.name+'（これまで '+got+'/'+m.kuchi+'口）'])})))}
+  if(doneN)rv.appendChild(h('p',{class:'hint',text:'もらい終わった '+doneN+'人は 候補から外しています（口数が残っている人は そのまま選べます）'}));
+  p.appendChild(h('div',{class:'sum num'},[
+    h('div',{},[h('span',{text:'掛金'}),h('b',{text:yen(c.K)}),h('span',{text:'1口あたり ・ 全'+c.totalK+'口'})]),
+    h('div',{},[h('span',{text:'掛金の合計'}),h('b',{text:yen(c.pot)}),h('span',{text:c.rp?'受取人も払う':'受取人の受取分は払わない'})]),
+    h('div',{},[h('span',{text:'場代'}),h('b',{text:c.mode==='none'?'なし':yen(c.mode==='deduct'?c.bAmt:c.bashoCollect)}),h('span',{text:bashoText(c)})]),
+    h('div',{},[h('span',{text:'集金ずみ / 予定'}),h('b',{text:yen(c.paidTotal)}),h('span',{text:'予定 '+yen(c.dueTotal)+' ・ '+c.paidN+'/'+c.rows.length+'人'})])]));
+  var progressPct=c.dueTotal?Math.min(100,Math.round(c.paidTotal/c.dueTotal*100)):0;
+  p.appendChild(h('div',{class:'collection-progress'},[
+    h('div',{class:'row between'},[h('b',{text:c.paidN===c.rows.length?'✓ みんなはらった':'集金の進み具合'}),h('b',{class:'num',text:c.paidN+' / '+c.rows.length+'人'})]),
+    h('div',{class:'progress-track'},[h('div',{class:'progress-fill',style:'width:'+progressPct+'%'})]),
+    h('div',{class:'muted num',text:'集金済み '+yen(c.paidTotal)+' ／ 予定 '+yen(c.dueTotal)+'（'+progressPct+'%）'})
+  ]));
+  if(c.mode==='split'&&c.bashoDiff)p.appendChild(h('p',{class:'hint num',text:'場代の端数：1人'+yen(c.splitShare)+'×'+c.att+'人＝'+yen(c.bashoCollect)+'（総額より '+yen(c.bashoDiff)+' 多い）'}));
+
+  var list=h('div',{class:'member-list'},[]);
+  c.rows.forEach(function(x){
+    var seg=h('div',{class:'seg',role:'group','aria-label':x.name+'の集金'},[['paid','済'],['unpaid','未'],['later','後日']].map(function(s){
+      return h('button',{type:'button',id:'pay-'+x.id+'-'+s[0],class:'s-'+s[0],'aria-pressed':x.status===s[0]?'true':'false',onclick:function(){r.pay[x.id]=s[0];change()}},[s[1]])}));
+    list.appendChild(h('div',{class:'mrow'},[
+      h('div',{style:'min-width:0'},[h('div',{class:'mname',text:x.name+(x.kuchi!==1?'（'+x.kuchi+'口）':'')}),h('div',{class:'mdue num',text:'払う額 '+yen(x.due)+(x.basho?'（掛金'+yen(x.kake)+'＋場代'+yen(x.basho)+'）':'')})]),seg,
+      h('div',{class:'att'},[h('label',{},[h('input',{type:'checkbox',id:'att-'+x.id,checked:x.attend,onchange:function(e){r.attend[x.id]=e.target.checked;change()}}),'出席'+(c.mode==='none'||c.mode==='deduct'?'':'（欠席なら場代なし）')])])]));
+  });
+  p.appendChild(h('div',{class:'row between'},[h('h3',{text:'集金のようす'}),h('div',{class:'row'},[
+    h('button',{type:'button',class:'small',onclick:function(){c.rows.forEach(function(x){r.pay[x.id]='paid'});change()}},['全員 済']),
+    h('button',{type:'button',class:'small',onclick:function(){ask('全員の集金記録を「未」に戻します。','未に戻す',function(){r.pay={};change()})}},['全員 未'])])]));
+  p.appendChild(list);
+  p.appendChild(rv);
+  p.appendChild(h('label',{class:'f'},['メモ',h('textarea',{id:'r-memo',style:'min-height:70px;font-family:inherit;font-size:1rem',placeholder:'次回の幹事、立替など',onchange:function(e){r.memo=e.target.value;change()}},[])]));
+  p.querySelector('#r-memo').value=r.memo||'';
+  p.appendChild(shareRow(roundText(g,r),'LINEで 今回の様子を送る'));
+  p.appendChild(h('p',{class:'hint',text:'入力は そのたびに この端末へ自動保存されます。模合が終わったら「履歴に保存」で確定してください。確定すると、あとで掛金や名前を変えても この回の記録は変わりません。'}));
+  p.appendChild(h('div',{class:'row'},[
+    h('button',{type:'button',class:'primary grow',id:'confirm-round',onclick:function(){
+      if(c.unpaid.length||c.later.length){var wn=[];if(g.rounds.some(function(x){return x!==r&&x.no===r.no}))wn.push('回の番号が重なっています');if(!r.receivers.length)wn.push('受取人が未定');modal={collectNote:true,g:g,r:r,unpaid:c.unpaid.map(function(x){return x.name}),later:c.later.map(function(x){return x.name}),warns:wn};render();return}
+      var warn=[];if(g.rounds.some(function(x){return x!==r&&x.no===r.no}))warn.push('回の番号が重なっています');if(!r.receivers.length)warn.push('受取人が未定');if(c.unpaid.length)warn.push('未払い '+c.unpaid.length+'人');
+      ask('第'+r.no+'回を 履歴に保存します。'+(warn.length?'\n（'+warn.join('・')+' のままです。あとで「修正する」で直せます）':''),'履歴に保存',function(){confirmRound(g,r)})}},['✓ 履歴に保存（この回を確定）']),
+    h('button',{type:'button',class:'danger',onclick:function(){ask('記録中の 第'+r.no+'回を 削除します。元に戻せません。','削除する',function(){g.rounds=g.rounds.filter(function(x){return x!==r});change();toast('削除しました')},true)}},['この回を削除'])]));
+  w.appendChild(p);
+}
+function confirmRound(g,r){
+  var c=calc(g,r);
+  if(!r.snapshot){r.snapshot={groupName:g.name,kakekin:g.kakekin,receiverPays:g.receiverPays,basho:{mode:bashoModeFor(g,r),amount:bashoAmountFor(g,r),round:g.basho.round},
+    members:activeMembers(g).map(function(m){return {id:m.id,name:m.name,kuchi:m.kuchi}})}}
+  r.status='saved';r.savedAt=new Date().toISOString();
+  if(save()){toast('第'+r.no+'回を 履歴に保存しました');ui.tab='hist';ui.open={};ui.open[r.id]=1;render()}
+  else{r.status='draft';r.snapshot=null;r.savedAt=null;render()}
+}
+
+function tabHist(w,g){
+  var rs=g.rounds.filter(function(r){return r.status==='saved'}).sort(function(a,b){
+    if((b.no||0)!==(a.no||0))return (b.no||0)-(a.no||0);
+    var da=a.date||'',db2=b.date||'';
+    return db2>da?1:(db2<da?-1:0);
+  });
+  var p=h('section',{class:'panel'},[h('div',{class:'row between'},[h('h2',{text:'履歴（'+rs.length+'回）'}),h('span',{class:'muted',text:g.name})])]);
+  if(!rs.length)p.appendChild(h('p',{class:'muted',style:'margin:0',text:'まだ確定した回はありません。「今回」タブで記録して「履歴に保存」を押すと、ここに並びます。'}));
+  rs.forEach(function(r){
+    var c=calc(g,r),open=!!ui.open[r.id];
+    var absentN=c.rows.filter(function(x){return !x.attend}).length;
+    var recvLabel=c.recvRows.length?c.recvRows.map(function(x){return x.name+'('+(x.handed?'受取済':'受取予定')+')'}).join('・'):'受取人 未定';
+    var unc=c.unpaid.length+c.later.length;
+    var it=h('div',{class:'hitem'},[h('button',{type:'button',class:'hhead','aria-expanded':open?'true':'false',id:'h-'+r.id,onclick:function(){if(ui.open[r.id])delete ui.open[r.id];else ui.open[r.id]=1;render()}},[
+      h('span',{class:'hno num',text:'第'+r.no+'回（'+c.rows.length+'人・'+c.rows.reduce(function(a,x){return a+x.kuchi},0)+'口'+(absentN?'・欠席'+absentN:'')+'）'}),
+      h('span',{class:'hsub num',text:fmtDate(r.date)+(r.place?'・'+r.place:'')}),
+      h('span',{class:'hwho'},[h('span',{class:'recv-chip',text:'🌺 受取人：'+recvLabel})]),
+      h('span',{class:'hsum'},[
+        h('span',{},['集金 ',h('b',{text:c.paidN+'/'+c.rows.length+'人'})]),
+        h('span',{},['集める額 ',h('b',{class:'num',text:yen(c.dueTotal)})]),
+        h('span',{},['渡した額 ',h('b',{class:'num',text:yen(c.recvRows.reduce(function(a,x){return a+x.actual},0))})]),
+        unc?h('span',{class:'pill bad',text:'未回収 '+unc+'人'}):h('span',{class:'pill ok',text:'全員 済'})]),
+      h('span',{class:'hopen',text:open?'▲ 閉じる':'▼ くわしく見る'})])]);
+    if(open){
+      it.appendChild(h('div',{class:'sum num'},[
+        h('div',{},[h('span',{text:'掛金'}),h('b',{text:yen(c.K)}),h('span',{text:'1口 ・ 全'+c.totalK+'口'})]),
+        h('div',{},[h('span',{text:'掛金の合計'}),h('b',{text:yen(c.pot)})]),
+        h('div',{},[h('span',{text:'場代'}),h('b',{text:c.mode==='none'?'なし':yen(c.mode==='deduct'?c.bAmt:c.bashoCollect)}),h('span',{text:bashoText(c)})]),
+        h('div',{},[h('span',{text:'集金ずみ / 予定'}),h('b',{text:yen(c.paidTotal)}),h('span',{text:'予定 '+yen(c.dueTotal)})])]));
+      c.recvRows.forEach(function(x){
+        it.appendChild(h('div',{class:'recv num'},[
+          h('div',{},[h('b',{text:x.name}),h('span',{class:'pill '+(x.handed?'ok':'later'),style:'margin-left:6px'},[x.handed?'受取済':'受取予定']),' 受取 '+x.kuchi+'口']),
+          h('div',{},['計算上 '+yen(x.computed)+(x.deduct?'（場代 '+yen(x.deduct)+' 差引）':'')+' ／ 実際 ',h('b',{text:yen(x.actual)})])
+        ]));
+      });
+      it.appendChild(h('div',{class:'tbl'},[h('table',{class:'num'},[h('thead',{},[h('tr',{},[h('th',{text:'名前'}),h('th',{class:'r',text:'口数'}),h('th',{text:'出席'}),h('th',{class:'r',text:'払う額'}),h('th',{text:'集金'})])]),
+        h('tbody',{},c.rows.map(function(x){return h('tr',{},[h('td',{text:x.name}),h('td',{class:'r',text:x.kuchi}),h('td',{text:x.attend?'○':'欠'}),h('td',{class:'r',text:yen(x.due)}),
+          h('td',{},[h('span',{class:'pill '+(x.status==='paid'?'ok':x.status==='later'?'later':'warn'),text:x.status==='paid'?'済':x.status==='later'?'後日':'未'})])])}))])]));
+      if(r.memo)it.appendChild(h('div',{class:'muted',text:'メモ：'+r.memo}));
+      it.appendChild(h('div',{class:'hint',text:'確定日時 '+(r.savedAt?stamp(new Date(r.savedAt)):'-')}));
+      it.appendChild(shareRow(roundText(g,r),'この回をLINEで送る'));
+      it.appendChild(h('div',{class:'row'},[h('button',{type:'button',class:'small',onclick:function(){
+        if(draftOf(g)){toast('記録中の回があります。先にそちらを確定か削除してください');return}
+        ask('第'+r.no+'回の確定を解除して「今回」タブで修正できるようにします。記録の内容（当時の掛金・名前）はそのまま残ります。','修正する',function(){r.status='draft';keepSnapshotAsLive(g,r);change();ui.tab='now';render()})}},['修正する（確定を解除）'])]));
+    }
+    p.appendChild(it);
+  });
+  if(rs.length)p.appendChild(shareRow(historyText(g),'履歴の一覧をLINEで送る'));
+  w.appendChild(p);
+}
+function keepSnapshotAsLive(g,r){
+  /* v9-14: 修正中も当時の記録（snapshot）を保持する。calcはsnapshotを優先するため、
+     掛金・名前・口数・場代は当時のまま計算され、過去の記録が今の設定で書き換わることはない。 */
+}
+
+function used(g,mid){return g.rounds.some(function(r){return r.receivers.some(function(x){return x.memberId===mid})||r.pay[mid]||r.attend[mid]===false||(r.snapshot&&r.snapshot.members.some(function(m){return m.id===mid}))})}
+function tabMem(w,g){
+  var act=activeMembers(g),rem=g.members.filter(function(m){return m.removed});
+  var tk=act.reduce(function(a,m){return a+m.kuchi},0);
+  var p=h('section',{class:'panel'},[h('div',{class:'row between'},[h('h2',{text:'メンバー（'+act.length+'人・'+tk+'口）'}),h('span',{class:'muted',text:g.name})]),
+    h('p',{class:'hint',text:'名前と口数は ここで直せます。確定ずみの履歴には 当時の名前が残ります。'})]);
+  act.forEach(function(m,i){
+    var got=receivedKuchi(g,m.id,null);
+    p.appendChild(h('div',{class:'mrow',style:'grid-template-columns:1fr 92px auto'},[
+      h('label',{class:'f'},[(i+1)+'人目（受取 '+got+'/'+m.kuchi+'口）',h('input',{type:'text',id:'mn-'+m.id,value:m.name,onchange:function(e){var v=e.target.value.trim();if(!v){toast('名前を空にはできません');render();return}m.name=v;change()}})]),
+      h('label',{class:'f'},['口数',h('input',{type:'number',id:'mk-'+m.id,inputmode:'decimal',min:'0.5',step:'0.5',value:m.kuchi,onchange:function(e){m.kuchi=Math.max(0.5,num(e.target.value,1));change()}})]),
+      h('button',{type:'button',class:'small danger',style:'align-self:end',onclick:function(){
+        if(used(g,m.id))ask(m.name+' を メンバーから外します。記録に使われているので、データは残して「外した人」に移します（あとで戻せます）。','外す',function(){m.removed=true;change()},true);
+        else ask(m.name+' を 削除します。','削除する',function(){g.members=g.members.filter(function(x){return x!==m});change()},true)}},['削除'])]));
+    p.appendChild(h('div',{class:'grid2',style:'padding:0 0 10px 0;border-bottom:1px dashed var(--line)'},[
+      h('label',{class:'f'},['電話番号（任意）',h('input',{type:'tel',id:'mp-'+m.id,value:m.phone||'',placeholder:'電話番号',onchange:function(e){m.phone=e.target.value.trim();change()}})]),
+      h('label',{class:'f'},['住所・連絡メモ（任意）',h('input',{type:'text',id:'ma-'+m.id,value:m.address||'',placeholder:'住所・連絡先メモ',onchange:function(e){m.address=e.target.value.trim();change()}})])]));
+  });
+  var inp=h('input',{type:'text',id:'mem-new',placeholder:'追加する人の名前'});
+  var kin=h('input',{type:'number',id:'mem-new-k',inputmode:'decimal',min:'0.5',step:'0.5',value:'1','aria-label':'口数'});
+  p.appendChild(h('form',{class:'row',onsubmit:function(e){e.preventDefault();var n=inp.value.trim();if(!n){toast('名前を入れてください');return}
+    g.members.push({id:uid('m'),name:n,kuchi:Math.max(0.5,num(kin.value,1)),removed:false});change();toast(n+' を追加しました');setTimeout(function(){var e2=document.getElementById('mem-new');if(e2)e2.focus()},0)}},
+    [h('div',{class:'grow'},[inp]),h('div',{style:'width:80px'},[kin]),h('button',{type:'submit',class:'primary',id:'mem-add'},['追加'])]));
+  w.appendChild(p);
+  if(rem.length){var q=h('section',{class:'panel'},[h('h3',{text:'外した人（'+rem.length+'人）'})]);
+    rem.forEach(function(m){q.appendChild(h('div',{class:'row between'},[h('span',{text:m.name+'（'+m.kuchi+'口）'}),h('button',{type:'button',class:'small',onclick:function(){m.removed=false;change()}},['メンバーに戻す'])]))});
+    w.appendChild(q)}
+}
+
+function tabLedger(w,g){
+  var act=activeMembers(g),rs=g.rounds.filter(function(r){return r.status==='saved'}).sort(function(a,b){return (a.no||0)-(b.no||0)});
+  var p=h('section',{class:'panel key'},[h('div',{class:'eyebrow',text:'紙の模合帳をスマホで'}),h('h2',{text:'📚 '+g.name+' の模合帳'}),
+    h('p',{class:'hint',text:'市販の沖縄模合帳にある「規約・名簿・各回の受取記録・明細」を、スマホで見やすくまとめています。'})]);
+  p.appendChild(h('div',{class:'row between'},[h('b',{text:'模合規約'}),h('button',{type:'button',class:'small',onclick:function(){ui.tab='settings';render();setTimeout(function(){var e=document.getElementById('s-rules');if(e)e.focus()},0)}},['規約を編集'])]));
+  p.appendChild(h('div',{class:'banner info',style:'white-space:pre-wrap'},[g.rules&&g.rules.trim()?g.rules:'まだ規約が登録されていません。「設定」から開催日・支払期限・欠席時の扱いなどを記録できます。']));
+  w.appendChild(p);
+  var m=h('section',{class:'panel'},[h('div',{class:'row between'},[h('h2',{text:'名簿一覧'}),h('span',{class:'pill sea',text:act.length+'人・'+act.reduce(function(a,x){return a+x.kuchi},0)+'口'})])]);
+  if(!act.length)m.appendChild(h('p',{class:'muted',text:'メンバーはまだ登録されていません。'}));
+  m.appendChild(h('div',{class:'tbl'},[h('table',{},[h('thead',{},[h('tr',{},[h('th',{text:'No.'}),h('th',{text:'名前'}),h('th',{class:'r',text:'口数'}),h('th',{text:'電話・連絡先'})])]),
+    h('tbody',{},act.map(function(x,i){return h('tr',{},[h('td',{text:i+1}),h('td',{text:x.name}),h('td',{class:'r num',text:x.kuchi}),h('td',{text:[x.phone,x.address].filter(Boolean).join(' / ')||'—'})])}))]) ]));
+  m.appendChild(h('p',{class:'hint',text:'名簿の追加・連絡先の編集は「名簿」タブからできます。'}));w.appendChild(m);
+  var taken={},takenK={};rs.forEach(function(r){var cc=calc(g,r);cc.recvRows.forEach(function(x){(taken[x.memberId]=taken[x.memberId]||[]).push('第'+r.no+'回'+(x.handed?'':'（予定）'));takenK[x.memberId]=(takenK[x.memberId]||0)+x.kuchi})});
+  g.rounds.filter(function(x){return x.status==='draft'}).forEach(function(r){var cc=calc(g,r);cc.recvRows.forEach(function(x){(taken[x.memberId]=taken[x.memberId]||[]).push('第'+r.no+'回（記録中）');takenK[x.memberId]=(takenK[x.memberId]||0)+x.kuchi})});
+  var s=h('section',{class:'panel'},[h('div',{class:'row between'},[h('h2',{text:'受取状況'}),h('span',{class:'muted',text:'だれが・いつ取ったか'})])]);
+  if(!act.length)s.appendChild(h('p',{class:'muted',text:'メンバーはまだ登録されていません。'}));
+  else s.appendChild(h('div',{class:'tbl'},[h('table',{},[h('thead',{},[h('tr',{},[h('th',{text:'名前'}),h('th',{text:'取った回'}),h('th',{class:'r',text:'受取口数'})])]),
+    h('tbody',{},act.map(function(x){var t=taken[x.id]||[];return h('tr',{},[h('td',{},[h('b',{text:x.name})]),h('td',{text:t.length?t.join('、'):'—'}),h('td',{class:'r num',text:takenK[x.id]||'—'})])}))])]));
+  s.appendChild(h('p',{class:'hint',text:'まだ取っていない人は「取った回」が — になります。（記録中）は いま「今回」タブで記録している回です。'}));
+  w.appendChild(s);
+  var l=h('section',{class:'panel'},[h('div',{class:'row between'},[h('h2',{text:'模合明細表'}),h('span',{class:'muted',text:rs.length+'回分'})])]);
+  if(!rs.length)l.appendChild(h('p',{class:'muted',text:'確定した回がまだありません。今回の集金を「履歴に保存」すると、ここに記録されます。'}));
+  else l.appendChild(h('div',{class:'tbl'},[h('table',{},[h('thead',{},[h('tr',{},[h('th',{text:'回'}),h('th',{text:'日付'}),h('th',{text:'受取人'}),h('th',{class:'r',text:'掛金合計'}),h('th',{class:'r',text:'場代'}),h('th',{class:'r',text:'受取額'})])]),
+    h('tbody',{},rs.map(function(r){var c=calc(g,r);return h('tr',{},[h('td',{text:'第'+r.no+'回'}),h('td',{text:r.date?ymText(r.date)+'分・'+r.date:'—'}),h('td',{},[h('b',{text:c.recvRows.map(function(x){return x.name+'('+(x.handed?'受取済':'受取予定')+')'}).join('・')||'未定'})]),h('td',{class:'r num',text:yen(c.pot)}),h('td',{class:'r num',text:c.mode==='none'?'—':yen(c.mode==='deduct'?c.bAmt:c.bashoCollect)}),h('td',{class:'r num',text:yen(c.recvRows.reduce(function(a,x){return a+x.actual},0))})])}))]) ]));
+  l.appendChild(h('p',{class:'hint',text:'各回の出席・集金状況・メモの詳細は「履歴」タブで確認できます。'}));
+  w.appendChild(l);
+  var d=h('section',{class:'panel'},[h('h3',{text:'帳簿の補助ページ'}),h('p',{class:'muted',text:'紙の「どぅしぐぁーもあい帳」には、連帯借用金証書・アドレス帳・沖縄年中行事・メモも付属しています。'}),
+    h('p',{class:'hint',text:'このアプリでは、連絡先は名簿に集約し、各回の立替・借用などは履歴のメモに記録できます。連帯保証の法的書式は誤用を避けるため搭載していません。'})]);
+  w.appendChild(d);
+}
+
+function tabSettings(w,g){
+  var ng=h('section',{class:'panel key'},[h('h2',{text:'＋ 新しい模合を追加'}),h('p',{class:'hint',text:'模合ごとに 掛金・場代・メンバーを別々に設定できます。'})]);
+  var nIn=h('input',{type:'text',id:'ng-name',placeholder:'例：同級生模合、職場模合',value:ui.newGroupName,oninput:function(e){ui.newGroupName=e.target.value}});
+  ng.appendChild(h('form',{class:'row',onsubmit:function(e){e.preventDefault();var n=nIn.value.trim();if(!n){toast('模合の名前を入れてください');return}
+    var x=newGroup(n);db.groups.push(x);db.currentGroupId=x.id;ui.newGroupName='';ui.tab='mem';change();toast('「'+n+'」を作りました。メンバーを登録してください');setTimeout(function(){var e2=document.getElementById('mem-new');if(e2)e2.focus()},50)}},[h('div',{class:'grow'},[nIn]),h('button',{type:'submit',class:'primary',id:'ng-add'},['作る'])]));
+  w.appendChild(ng);
+  if(g){
+    var p=h('section',{class:'panel'},[h('h2',{text:'この模合の設定'})]);
+    p.appendChild(h('div',{class:'grid2'},[
+      h('label',{class:'f'},['模合の名前',h('input',{type:'text',id:'s-name',value:g.name,onchange:function(e){g.name=e.target.value.trim()||g.name;g.sample=g.sample&&/見本/.test(g.name);change()}})]),
+      h('label',{class:'f'},['掛金（1口あたり・円）',h('input',{type:'number',id:'s-kake',inputmode:'numeric',min:'0',step:'1000',value:g.kakekin,onchange:function(e){g.kakekin=Math.max(0,num(e.target.value,g.kakekin));change()}})]),
+      h('label',{class:'f'},['いつもの場所',h('input',{type:'text',id:'s-place',value:g.place,onchange:function(e){g.place=e.target.value.trim();change()}})])]));
+    p.appendChild(h('label',{class:'f'},['場代の計算方法（模合ごとの基本設定）',h('select',{id:'s-bmode',onchange:function(e){g.basho.mode=e.target.value;change()}},BASHO_MODES.map(function(m){return h('option',{value:m[0],selected:g.basho.mode===m[0]?true:null,text:m[1]})}))]));
+    if(g.basho.mode!=='none')p.appendChild(h('div',{class:'grid2'},[
+      h('label',{class:'f'},[g.basho.mode==='per_person'?'1人あたりの場代（円）':g.basho.mode==='per_kuchi'?'1口あたりの場代（円）':'場代の総額（円・回ごとに変更可）',
+        h('input',{type:'number',id:'s-bamt',inputmode:'numeric',min:'0',step:'100',value:g.basho.amount,onchange:function(e){g.basho.amount=Math.max(0,num(e.target.value,0));change()}})]),
+      g.basho.mode==='split'?h('label',{class:'f'},['割ったときの端数',h('select',{id:'s-bround',onchange:function(e){g.basho.round=num(e.target.value,1);change()}},[[1,'1円単位で切り上げ'],[10,'10円単位で切り上げ'],[100,'100円単位で切り上げ'],[500,'500円単位で切り上げ']].map(function(o){return h('option',{value:o[0],selected:g.basho.round===o[0]?true:null,text:o[1]})}))]):null]));
+    p.appendChild(h('label',{class:'f',style:'flex-direction:row;align-items:center;gap:10px;color:var(--ink)'},[h('input',{type:'checkbox',id:'s-rp',checked:g.receiverPays,style:'width:26px;height:26px;min-height:0;flex:none',onchange:function(e){g.receiverPays=e.target.checked;change()}}),'受取人も自分の掛金を出す（受取額＝掛金×全口数）。外すと、受取人は受取口数分を払わず 受取額が その分少なくなります。']));
+    p.appendChild(h('p',{class:'hint',text:'計算のしかた：受取額 ＝ 掛金の合計 × その人の受取口数 ÷ その回の受取口数の合計（場代差し引き方式なら場代を同じ割合で差し引き）。実際の受取額は 毎回 手で直せます。確定ずみの回は 当時の設定のまま残ります。'}));
+    w.appendChild(p);
+    var rp=h('section',{class:'panel'},[h('h2',{text:'模合規約・申し合わせ'})]);
+    rp.appendChild(h('textarea',{id:'s-rules',style:'min-height:150px;font-family:inherit;font-size:1rem',placeholder:'例：毎月第2土曜日に開催／欠席時の場代／支払期限／順番の決め方など',onchange:function(e){g.rules=e.target.value;change()}},[]));
+    rp.querySelector('#s-rules').value=g.rules||'';
+    rp.appendChild(h('p',{class:'hint',text:'紙の模合帳にある「模合規約」を、グループごとに自由記入できます。法律上の契約書や連帯保証の書式ではありません。'}));
+    w.appendChild(rp);
+    var dz=h('section',{class:'panel'},[h('h3',{text:'この模合を削除'}),h('p',{class:'hint',text:'メンバー・履歴もすべて消えます。先にバックアップを書き出しておくと安心です。'}),
+      h('button',{type:'button',class:'danger',onclick:function(){ask('「'+g.name+'」と その履歴 '+g.rounds.length+'回分を すべて削除します。元に戻すにはバックアップが必要です。','削除する',function(){db.groups=db.groups.filter(function(x){return x!==g});db.currentGroupId=db.groups[0]?db.groups[0].id:null;change();toast('削除しました')},true)}},['「'+g.name+'」を削除'])]);
+    w.appendChild(dz);
+  }
+}
+
+function backupJSON(){return JSON.stringify(Object.assign({},db,{exportedAt:new Date().toISOString()}),null,1)}
+function lastBackupText(){var lb=null;try{lb=lsGet(LASTBK)}catch(_){}
+  if(!lb)return 'まだ書き出していません ⚠ バックアップをおすすめします';
+  var d=Math.floor((Date.now()-new Date(lb).getTime())/86400000);
+  return stamp(new Date(lb))+'（'+(d<=0?'今日':d+'日前')+'）'+(d>=30?' ⚠ 30日以上たっています。そろそろ書き出してください':'')}
+function tabBackup(w){
+  var size=0;try{size=(lsGet(KEY)||'').length}catch(_){}
+  var info=h('section',{class:'panel'},[h('h2',{text:'保存のしくみ'}),
+    h('p',{style:'margin:0',text:'データは この端末の このブラウザの中だけに保存されます。インターネットには送りません。別のスマホ・別のブラウザ・シークレットモードからは見えません。'}),
+    h('div',{class:'tbl'},[h('table',{},[h('tbody',{},[
+      h('tr',{},[h('td',{text:'保存状態'}),h('td',{text:store.blocked?'保存できない（'+store.err+'）':store.ok===false?'失敗：'+store.err:store.ok?'OK（最終 '+stamp(store.at)+'）':(loaded.fresh?'まだ保存していません':'読み込み済み')})]),
+      h('tr',{},[h('td',{text:'前回のバックアップ'}),h('td',{text:lastBackupText()})]),
+      h('tr',{},[h('td',{text:'保存場所'}),h('td',{text:'このスマホのブラウザの中'})]),
+      h('tr',{},[h('td',{text:'データ量'}),h('td',{class:'num',text:(size/1024).toFixed(1)+' KB'})]),
+      h('tr',{},[h('td',{text:'消えにくくする設定'}),h('td',{text:store.persisted===true?'有効（ブラウザが自動で消さない）':store.persisted===false?'ブラウザが許可せず（定期的なバックアップ推奨）':'確認中'})]),
+      h('tr',{},[h('td',{text:'模合の数'}),h('td',{class:'num',text:db.groups.length+'件・記録 '+db.groups.reduce(function(a,g){return a+g.rounds.length},0)+'回分'})])])])]),
+    h('p',{class:'hint',text:'ブラウザの「サイトデータを削除」や アプリの初期化で消えます。月に1回はバックアップを書き出して、LINEのKeepメモなどに保管してください。'})]);
+  w.appendChild(info);
+
+  var ex=h('section',{class:'panel key'},[h('h2',{text:'バックアップを書き出す'}),
+    h('div',{class:'row'},[
+      h('button',{type:'button',class:'primary grow',id:'bk-file',onclick:function(){try{var b=new Blob([backupJSON()],{type:'application/json'});var a=h('a',{href:URL.createObjectURL(b),download:'moaicho-backup-'+today()+'.json'});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('ファイルを書き出しました（ダウンロードを確認）');try{localStorage.setItem(LASTBK,new Date().toISOString())}catch(_){}}catch(e){toast('ファイルにできませんでした：'+e.message)}}},['ファイルで保存']),
+      h('button',{type:'button',class:'grow',id:'bk-copy',onclick:function(e){ui.backupText=backupJSON();copyText(ui.backupText,e.currentTarget);try{localStorage.setItem(LASTBK,new Date().toISOString())}catch(_){}render()}},['文字でコピー'])]),
+    h('p',{class:'hint',text:'「ファイルで保存」はダウンロードに保存されます。「文字でコピー」は LINEのKeepメモ などに貼り付けて保管できます。バックアップには電話番号・住所も入っています。人に送るときは気をつけてください。'})]);
+  if(ui.backupText)ex.appendChild(h('textarea',{id:'bk-text',readonly:true,value:ui.backupText}));
+  w.appendChild(ex);
+
+  var rs=h('section',{class:'panel'},[h('h2',{text:'バックアップから戻す'}),
+    h('p',{class:'hint',text:'ファイルを選ぶか、コピーした文字を貼り付けてください。中身を確認してから戻します。戻す直前の状態は 自動で控えを取ります。旧バージョン（v7以前の模合帳）の形式も読み込めます。'})]);
+  var fi=h('input',{type:'file',id:'rs-file',accept:'.json,application/json,text/plain',onchange:function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){preview(String(rd.result))};rd.onerror=function(){toast('ファイルを読めませんでした')};rd.readAsText(f)}});
+  var ta=h('textarea',{id:'rs-text',placeholder:'ここにバックアップの文字を貼り付け'});
+  rs.appendChild(fi);rs.appendChild(ta);
+  rs.appendChild(h('button',{type:'button',id:'rs-check',onclick:function(){preview(ta.value)}},['貼り付けた内容を確認']));
+  if(ui.restore){
+    var R=ui.restore;
+    if(R.error)rs.appendChild(h('div',{class:'banner err',text:R.error}));
+    else{
+      rs.appendChild(h('div',{class:'banner info'},[h('b',{text:'読み込めました：'}),' 模合 '+R.db.groups.length+'件（'+R.db.groups.map(function(g){return g.name+' '+g.rounds.length+'回'}).join('、')+'）'+(R.legacy?'　※旧バージョンから変換':'')+(R.db.savedAt?'　保存日時 '+stamp(new Date(R.db.savedAt)):'')]));
+      rs.appendChild(h('div',{class:'row'},[
+        h('button',{type:'button',class:'primary grow',id:'rs-add',onclick:function(){doRestore('add')}},['今のデータに 追加する']),
+        h('button',{type:'button',class:'danger grow',id:'rs-replace',onclick:function(){ask('今のデータ（模合 '+db.groups.length+'件）を バックアップの内容に 置き換えます。今のデータは 控えに残します。','置き換える',function(){doRestore('replace')},true)}},['置き換える'])]));
+    }
+  }
+  w.appendChild(rs);
+
+  var undo=h('section',{class:'panel'},[h('h3',{text:'うっかり戻し'})]);
+  var prev=null,pre=null;try{prev=lsGet(PREV);pre=lsGet(PRE_RESTORE)}catch(_){}
+  undo.appendChild(h('div',{class:'row'},[
+    h('button',{type:'button',disabled:!prev?true:null,onclick:function(){preview(prev);toast('1つ前の保存を読み込みました。下で確認してください')}},['1つ前の保存を確認']),
+    h('button',{type:'button',disabled:!pre?true:null,onclick:function(){preview(pre);toast('復元前の控えを読み込みました')}},['復元する前の控えを確認'])]));
+  if(store.corruptRaw)undo.appendChild(h('button',{type:'button',onclick:function(){showText('読み込めなかった保存データの中身です。長押しでコピーして保管してください。',store.corruptRaw)}},['読み込めなかったデータを見る']));
+  w.appendChild(undo);
+
+  if(ui.legacy===null)ui.legacy=scanLegacy();
+  if(ui.legacy.length){var lg=h('section',{class:'panel'},[h('h3',{text:'このブラウザに 以前の模合データが見つかりました'}),h('p',{class:'hint',text:'元のデータは消さずに、コピーを取り込みます。'})]);
+    ui.legacy.forEach(function(x){lg.appendChild(h('div',{class:'row between'},[h('span',{class:'muted',text:x.key+'（'+x.summary+'）'}),h('button',{type:'button',class:'small',onclick:function(){preview(x.raw)}},['中身を確認'])]))});
+    w.appendChild(lg)}
+
+  w.appendChild(h('section',{class:'panel'},[h('h3',{text:'Androidでの開き方'}),
+    h('ol',{style:'margin:0;padding-left:1.3em',class:'muted'},[
+      h('li',{text:'いつも同じ方法で開いてください（保存は「開いた場所」ごとに別です）。'}),
+      h('li',{text:'Chromeで開いたら、右上の︙ →「ホーム画面に追加」で アイコンから開けます。'}),
+      h('li',{text:'上に「⚠ 保存できません」と出たら、その開き方では保存できません。別の開き方に変えてください。'})])]));
+}
+function scanLegacy(){var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k.indexOf('moaicho.v8')===0)continue;var v=localStorage.getItem(k);if(!v||v.length<10||v.charAt(0)!=='{')continue;
+  try{var o=JSON.parse(v),c=convert(o);if(c)out.push({key:k,raw:v,summary:c.db.groups.length+'件の模合'})}catch(_){}}}catch(_){}return out}
+function convert(o){
+  if(!o||typeof o!=='object')return null;
+  if(o.app==='moaicho'&&Array.isArray(o.groups))return {db:normalize(clone(o)),legacy:false};
+  if(Array.isArray(o.groups)&&o.groups.length&&o.groups[0].members)return {db:normalize(clone(o)),legacy:true};
+  if(Array.isArray(o.members)&&Array.isArray(o.rounds)){
+    var g=newGroup(o.name||'旧データの模合');g.kakekin=num(o.amount||o.kakekin,0);g.basho={mode:'none',amount:0,round:1};
+    g.members=o.members.map(function(m){return {id:m.id||uid('m'),name:m.name||'?',kuchi:1,removed:false}});
+    var heads=num(o.heads,g.members.length);
+    o.rounds.forEach(function(r,i){var has=r.recv||(r.paid&&Object.keys(r.paid).length)||r.note;if(!has)return;
+      var nr={id:uid('r'),no:i+1,date:r.date||'',place:'',memo:(r.note||'')+(heads!==g.members.length?'（旧：'+heads+'人分で計算）':''),status:'saved',receivers:r.recv?[{memberId:r.recv,kuchi:1,actual:g.kakekin*heads,handed:true}]:[],attend:{},pay:{},bashoOverride:'',bashoModeOverride:'',savedAt:new Date().toISOString()};
+      g.members.forEach(function(m){nr.pay[m.id]=r.paid&&r.paid[m.id]?'paid':'unpaid'});
+      nr.snapshot={groupName:g.name,kakekin:g.kakekin,receiverPays:true,basho:{mode:'none',amount:0,round:1},members:g.members.map(function(m){return {id:m.id,name:m.name,kuchi:1}})};
+      g.rounds.push(nr)});
+    if(Array.isArray(o.history)&&o.history.length)g.place='';
+    var d=emptyDB();d.groups=[g];d.currentGroupId=g.id;return {db:normalize(d),legacy:true};
+  }
+  return null;
+}
+function preview(text){
+  text=(text||'').trim();
+  if(!text){ui.restore={error:'内容が空です。'};render();return}
+  var o;try{o=JSON.parse(text)}catch(e){ui.restore={error:'バックアップの形式ではありません（読めませんでした）。全部コピーできているか確認してください。'};render();return}
+  var c=convert(o);if(!c){ui.restore={error:'模合帳のバックアップではないようです。'};render();return}
+  ui.restore=c;render();
+  setTimeout(function(){var e=document.getElementById('rs-add');if(e)e.scrollIntoView({block:'center'})},0);
+}
+function doRestore(mode){
+  var R=ui.restore;if(!R||!R.db)return;
+  try{localStorage.setItem(PRE_RESTORE,JSON.stringify(db))}catch(e){ask('復元前の控えが保存できなかったため、復元を中止しました。（'+explain(e)+'）','閉じる',function(){});return}
+  var before=clone(db);
+  if(mode==='replace'){db=normalize(clone(R.db))}
+  else{var have={};db.groups.forEach(function(g){have[g.id]=1});
+    clone(R.db).groups.forEach(function(g){if(have[g.id]){g.id=uid('g');g.name=g.name+'（復元）'}db.groups.push(g)});
+    db=normalize(db);if(R.db.groups[0])db.currentGroupId=db.groups[db.groups.length-R.db.groups.length].id}
+  if(store.blocked){store.blocked=false;store.corruptRaw=null;store.err=''}
+  if(save()){ui.restore=null;ui.legacy=null;ui.tab='now';toast(mode==='replace'?'置き換えました':'追加しました');render()}
+  else{db=before;render()}
+}
+
+function tabs(){var T=[['now','🌺','今回'],['hist','📖','履歴'],['ledger','📚','帳簿'],['mem','👥','名簿'],['settings','⚙️','設定'],['backup','💾','保存']];
+  return h('nav',{class:'tabs','aria-label':'画面の切りかえ'},[h('div',{class:'in'},T.map(function(t){return h('button',{type:'button',id:'tab-'+t[0],'aria-current':ui.tab===t[0]?'page':null,onclick:function(){ui.tab=t[0];ui.restore=ui.tab==='backup'?ui.restore:null;render();window.scrollTo(0,0)}},[h('span',{class:'ic','aria-hidden':'true',text:t[1]}),t[2]])}))])}
+function modalView(){var m=modal;
+  if(m.help){var closeHelp=function(){modal=null;render()};
+    var step=function(n,t,d){return h('div',{class:'help-step'},[h('span',{class:'help-num',text:String(n)}),h('div',{},[h('b',{text:t}),h('div',{text:d})])])};
+    var hb=h('div',{class:'box help-box',role:'dialog','aria-modal':'true'},[
+    h('button',{type:'button',class:'help-x','aria-label':'閉じる',onclick:closeHelp},['✕']),
+    h('h2',{text:'📖 つかいかた'}),
+    step(1,'模合を作る','「設定」タブで、名前・掛金・場代を決めます'),
+    step(2,'メンバーを入れる','「名簿」タブで、名前と口数を入れます'),
+    step(3,'模合の日','「今回」タブで「第○回を はじめる」を押します'),
+    step(4,'集金の記録','払った人は「済」、まだの人は「未」、後で払う人は「後日」を押します'),
+    step(5,'受取人を決める','最後に、名前のボタンを押すだけです'),
+    step(6,'終わったら','「履歴に保存」を押します。「帳簿」タブで、だれが何回取ったか見られます'),
+    h('p',{class:'hint',text:'データは このスマホの中だけに保存されます。ときどき「保存」タブで バックアップ（予備のコピー）を取ってください。'}),
+    h('button',{type:'button',class:'primary help-close-btn',id:'help-close',onclick:closeHelp},['閉じる'])]);
+    return h('div',{class:'modal',onclick:function(e){if(e.target===e.currentTarget)closeHelp()}},[hb])}
+  if(m.collectNote){var cg=m.g,cr=m.r;var parts=[];
+    if(m.unpaid.length)parts.push('未払い：'+m.unpaid.join('、'));
+    if(m.later.length)parts.push('後日払い：'+m.later.join('、'));
+    var nb=h('div',{class:'box',role:'dialog','aria-modal':'true'},[
+      h('h2',{text:'💰 未回収があります'}),
+      h('p',{style:'margin:0',text:'第'+cr.no+'回を保存する前に、補足を書けます（書かなくても保存できます）。'}),
+      h('p',{class:'hint',text:parts.join(' ／ ')}),
+      (m.warns&&m.warns.length)?h('p',{class:'hint',style:'color:#b3261e;font-weight:700',text:'⚠ '+m.warns.join('・')+' のまま保存します'}):null,
+      h('label',{class:'f'},['補足（この回のメモに保存されます）',h('textarea',{id:'cn-text',style:'min-height:90px;font-family:inherit;font-size:1rem',placeholder:'例：○○さんは来週持ってくる ／ △△さんの分は□□さんが立て替え'},[])]),
+      h('div',{class:'row'},[
+        h('button',{type:'button',class:'primary grow',id:'cn-save',onclick:function(){var t=document.getElementById('cn-text');if(t)cr.memo=t.value;modal=null;confirmRound(cg,cr)}},['この内容で保存する']),
+        h('button',{type:'button',class:'grow',id:'modal-cancel',onclick:function(){modal=null;render()}},['やめる'])])]);
+    nb.querySelector('#cn-text').value=cr.memo||'';
+    return h('div',{class:'modal'},[nb])}
+  var box=h('div',{class:'box',role:'dialog','aria-modal':'true'},[h('div',{style:'white-space:pre-wrap',text:m.msg})]);
+  if(m.text!=null){box.appendChild(h('textarea',{readonly:true,value:m.text}));box.appendChild(h('button',{type:'button',onclick:function(){modal=null;render()}},['閉じる']))}
+  else box.appendChild(h('div',{class:'row'},[h('button',{type:'button',class:(m.danger?'hib':'primary')+' grow',id:'modal-ok',onclick:function(){modal=null;m.cb();render()}},[m.ok]),h('button',{type:'button',class:'grow',id:'modal-cancel',onclick:function(){modal=null;render()}},['やめる'])]));
+  return h('div',{class:'modal'},[box])}
+
+window.addEventListener('storage',function(e){if(e.key!==KEY||e.newValue==null)return;try{db=normalize(JSON.parse(e.newValue));store.ok=true;store.at=new Date();toast('別の画面での変更を読み込みました');render()}catch(_){}});
+
+render();
+})();
+</script>
+</body>
+</html>
