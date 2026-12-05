@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模合帳 テーマ見本（6種類）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#eceff1;color:#263238;padding:20px 12px 48px}
+  .page{max-width:430px;margin:0 auto}
+  h1{font-size:1.45rem;font-weight:900;text-align:center;color:#263238}
+  .lead{text-align:center;font-size:.92rem;color:#546e7a;margin:8px 0 26px;line-height:1.6}
+  section{margin-bottom:38px}
+  .tname{font-size:1.5rem;font-weight:900;color:#263238}
+  .tdesc{font-size:1rem;color:#546e7a;margin:4px 0 12px;line-height:1.55}
+
+  /* ===== ミニ画面（共通構造） ===== */
+  .screen{border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(38,50,56,.18);border:1px solid rgba(0,0,0,.08);
+    background:var(--bg);color:var(--ink);font-size:15px}
+  .hero{background:var(--hero);color:var(--hero-ink,#fff);padding:14px 16px 16px}
+  .hero .app{font-size:.78rem;font-weight:700;opacity:.85;letter-spacing:.06em}
+  .hero .gname{font-size:1.55rem;font-weight:900;line-height:1.25;margin-top:2px}
+  .hero .meta{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .hero .roundchip{background:rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800}
+  .hero .accentdot{width:10px;height:10px;border-radius:50%;background:var(--accent,transparent);display:none}
+  .body{padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px}
+  .sumcard{background:#fff;border:1.5px solid var(--card-b,#d7dde2);border-radius:var(--radius,14px);padding:12px 14px;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+  .sumcard .lbl{font-size:.82rem;font-weight:700;opacity:.65}
+  .sumcard .big{font-size:1.6rem;font-weight:900;line-height:1.2}
+  .sumcard .sub{display:flex;gap:14px;font-size:.88rem;margin-top:4px;opacity:.85}
+  .recvline{font-size:.95rem;font-weight:800;background:var(--recv-bg,#fff7ec);border:1.5px solid var(--recv-b,#f0c48a);color:var(--ink);border-radius:var(--radius,14px);padding:9px 12px}
+  .mrow{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--card-b,#d7dde2);border-radius:var(--radius,14px);padding:10px 12px}
+  .mrow .nm{font-size:1.05rem;font-weight:800}
+  .mrow .kc{font-size:.8rem;opacity:.6;font-weight:700}
+  .mrow .amt{margin-left:auto;font-size:1.15rem;font-weight:900;white-space:nowrap}
+  .badge{border-radius:999px;font-size:.82rem;font-weight:900;padding:4px 12px;white-space:nowrap}
+  .badge.ok{background:#15803D;color:#fff}
+  .badge.ng{background:#FEF2F2;color:#B91C1C;border:2px solid #B91C1C}
+  .savebtn{display:block;width:100%;border:none;cursor:pointer;background:var(--btn);color:#fff;font-size:1.05rem;font-weight:900;
+    border-radius:var(--btn-radius,12px);min-height:50px;box-shadow:0 3px 8px rgba(15,23,42,.18)}
+  .tabbar{display:flex;border-top:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.75)}
+  .tabbar span{flex:1;text-align:center;font-size:.72rem;font-weight:700;padding:8px 0 10px;opacity:.55}
+  .tabbar span.on{opacity:1;color:var(--tab-on,var(--ink));font-weight:900}
+
+  /* ===== 1. しろシンプル ===== */
+  .t1{--bg:#FFFDF7;--hero:#FFFFFF;--hero-ink:#1F2937;--ink:#1F2937;--card-b:#D9DEE3;--btn:#25507A;--radius:12px;--btn-radius:10px;--tab-on:#25507A;--recv-bg:#F4F7FA;--recv-b:#C4D2DE}
+  .t1 .hero{border-bottom:3px solid #25507A}
+  .t1 .hero .roundchip{background:#EAF0F5;color:#25507A}
+
+  /* ===== 2. みずいろ ===== */
+  .t2{--bg:linear-gradient(180deg,#E3F2FB 0%,#F7FBFE 100%);--hero:linear-gradient(135deg,#0284C7,#0E7490);--ink:#0F2E44;--card-b:#C9E2F2;--btn:linear-gradient(180deg,#0284C7,#0E7490);--radius:14px;--tab-on:#0284C7;--recv-bg:#FFF7EC;--recv-b:#F0C48A}
+
+  /* ===== 3. ピンクで可愛く ===== */
+  .t3{--bg:linear-gradient(180deg,#FFF5F7 0%,#FDECEF 100%);--hero:linear-gradient(135deg,#F472A6,#FB9EBB);--ink:#4A2436;--card-b:#F6CBD8;--btn:#EC4899;--radius:18px;--btn-radius:999px;--tab-on:#EC4899;--recv-bg:#FFF8E6;--recv-b:#F2C14E}
+  .t3 .savebtn{box-shadow:0 3px 8px rgba(236,72,153,.3)}
+  .t3 .badge.ng{background:#FFF1F2;color:#9F1239;border:2px solid #9F1239}
+
+  /* ===== 4. みどり ===== */
+  .t4{--bg:linear-gradient(180deg,#F2F7F0 0%,#E7F2E4 100%);--hero:linear-gradient(135deg,#2E7D32,#1B5E20);--ink:#1E3320;--card-b:#C4DCC0;--btn:linear-gradient(180deg,#2E7D32,#1B5E20);--radius:14px;--tab-on:#2E7D32;--recv-bg:#FFF7EC;--recv-b:#F0C48A}
+
+  /* ===== 5. あい ===== */
+  .t5{--bg:#F2F5FA;--hero:linear-gradient(135deg,#1B365D,#274B7A);--ink:#16283F;--card-b:#C9D4E4;--btn:#1B365D;--radius:12px;--btn-radius:10px;--tab-on:#1B365D;--accent:#E2725B;--recv-bg:#FBEEEA;--recv-b:#E8A08D}
+  .t5 .hero .accentdot{display:inline-block}
+
+  /* ===== 6. サンセット ===== */
+  .t6{--bg:linear-gradient(180deg,#FFF8EC 0%,#FDEBD2 100%);--hero:linear-gradient(135deg,#F59E0B,#EA580C);--ink:#3D2A12;--card-b:#F0D9AE;--btn:#EA580C;--radius:14px;--tab-on:#EA580C;--recv-bg:#FFF3E0;--recv-b:#EDB26A}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>模合帳 テーマ見本（6種類）</h1>
+  <p class="lead">中身は全部同じです。色と雰囲気だけが違います。<br>気に入った番号を教えてください。</p>
+
+  <!-- 1 -->
+  <section>
+    <div class="tname">1. しろシンプル</div>
+    <p class="tdesc">生成りの白で、装飾は最小限。藍色のボタンで落ち着いて、誰でも読みやすい。</p>
+    <div class="screen t1">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="tname">2. みずいろ</div>
+    <p class="tdesc">淡い水色のグラデーション。海の爽やかさで、今の模合帳に一番近い雰囲気。</p>
+    <div class="screen t2">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="tname">3. ピンクで可愛く</div>
+    <p class="tdesc">淡いピンクで丸っこく。やさしく可愛い雰囲気。「まだ」の印は濃い赤ではっきり見えます。</p>
+    <div class="screen t3">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="tname">4. みどり</div>
+    <p class="tdesc">落ち着いた緑で安心感。お金のアプリらしい、信頼できる雰囲気。</p>
+    <div class="screen t4">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <div class="tname">5. あい</div>
+    <p class="tdesc">琉球藍で大人っぽく。珊瑚色の差し色を少しだけ。落ち着いて使いたい人向け。</p>
+    <div class="screen t5">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span><span class="accentdot"></span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="tname">6. サンセット</div>
+    <p class="tdesc">夕日のオレンジで温かく。沖縄の夕焼けみたいな、明るく元気な雰囲気。</p>
+    <div class="screen t6">
+      <div class="hero">
+        <div class="app">模合帳</div>
+        <div class="gname">23模合</div>
+        <div class="meta"><span class="roundchip">第1回</span></div>
+      </div>
+      <div class="body">
+        <div class="sumcard">
+          <div class="lbl">集める額</div>
+          <div class="big">85,000円</div>
+          <div class="sub"><span>場代 15,000円</span><span>渡した額 70,000円</span></div>
+        </div>
+        <div class="recvline">🌺 受取人：比嘉さん</div>
+        <div class="mrow"><span class="nm">比嘉</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">金城</span><span class="kc">2口</span><span class="amt">22,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">大城</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ok">済</span></div>
+        <div class="mrow"><span class="nm">新垣</span><span class="kc">1口</span><span class="amt">12,500円</span><span class="badge ng">まだ</span></div>
+        <button class="savebtn">この内容で保存する</button>
+      </div>
+      <div class="tabbar"><span class="on">今回</span><span>履歴</span><span>帳簿</span><span>名簿</span><span>設定</span><span>保存</span></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
