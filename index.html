@@ -882,7 +882,7 @@ function hero(){
   var sel=db.groups.length?h('select',{id:'group-select','aria-label':'模合をえらぶ',onchange:function(e){db.currentGroupId=e.target.value;ui.open={};change()}},
     db.groups.map(function(x){return h('option',{value:x.id,selected:x.id===db.currentGroupId?true:null,text:x.name})})):null;
   return h('header',{class:'hero'},[sceneSVG(),heroDeco(),h('div',{class:'hero-in'},[
-    h('div',{class:'brand'},[h('img',{class:'brand-shisa',src:SHISA_PARTNER[displayTheme()]||SHISA_PARTNER.shiro,alt:''}),h('div',{},[h('h1',{text:'模合帳'}),h('small',{text:'v9-42 ・ 管理者専用ローカル保存'})])]),
+    h('div',{class:'brand'},[h('img',{class:'brand-shisa',src:SHISA_PARTNER[displayTheme()]||SHISA_PARTNER.shiro,alt:''}),h('div',{},[h('h1',{text:'模合帳'}),h('small',{text:'v9-44 ・ 管理者専用ローカル保存'})])]),
     (function(){var g=G();return g?h('div',{class:'gname',id:'hero-gname',text:g.name}):null})(),
     h('div',{class:'gsel'},[sel,h('button',{type:'button',id:'new-group-btn',onclick:function(){startWizard()}},['＋ 新しい模合をつくる'])]),
     h('div',{class:'row'},[st,h('button',{type:'button',class:'small',id:'help-btn',onclick:function(){modal={help:true};render()}},['？ つかいかた'])]),
