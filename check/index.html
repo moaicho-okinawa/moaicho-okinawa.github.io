@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#25507A">
 <script>(function(){var T=['shiro','soda','ao','sakura','shu','yanbaru'],t='shiro';try{t=localStorage.getItem('moaicho.v8.theme')||'shiro'}catch(e){}if(t==='gold')t='shu';if(T.indexOf(t)<0)t='shiro';document.documentElement.setAttribute('data-theme',t)})();</script>
-<title>沖縄 模合帳 v9-100（チェック用）</title>
+<title>沖縄 模合帳 v9-102（チェック用）</title>
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="沖縄 模合帳">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -754,7 +754,13 @@ var hsOpen=false,hsPlat=null,hsReShown=false,hsReMarked=false;
 /* v9-95: Android Chrome のインストール用ダイアログ（出せる時だけ保持する。
    出せない環境では空のままになり、設定のボタンは短い案内を開く） */
 var hsInstallPrompt=null;
-try{window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();hsInstallPrompt=e})}catch(_){}
+/* v9-102: Androidで「追加する」を断った時の案内表示（バン君最終確認80点の直し）。
+   iPhoneでは共有シート経由だと「ホーム画面に追加」が出ないことがあるため、
+   共有シートのボタンはやめ、Safariの共有ボタンからの手順を最初から見せる。
+   Androidの「追加する」はインストール用ダイアログが出せる時だけ出す。
+   保存はしない（画面を開いている間だけ）。 */
+var hsAddFallback=false;
+try{window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();hsInstallPrompt=e;if(hsOpen)render()})}catch(_){}
 try{window.addEventListener('appinstalled',function(){hsInstallPrompt=null;try{hsState().added=true;save()}catch(_){}})}catch(_){}
 /* v9-95: 設定の大きなボタン「ホーム画面に追加する方法」の動作。
    インストール用ダイアログが出せる時はその場で出し、出せない時は案内を開く */
@@ -767,7 +773,20 @@ function hsAddClick(){
       return;
     }catch(_){ }
   }
-  hsOpen=true;render();window.scrollTo(0,0);
+  hsOpen=true;hsAddFallback=false;render();window.scrollTo(0,0);
+}
+/* v9-102: ガイドの「追加する」はAndroidでインストール用ダイアログが
+   出せる時だけ出すボタン（hsGuideView側で出し分ける）。
+   iPhoneではこのボタン自体を出さず、Safariの共有ボタンからの手順を見せる
+   （共有シート経由では「ホーム画面に追加」が出ないことがあるため）。
+   断られた時はエラーで止めず、ガイドの手順説明をそのまま見せ続ける。 */
+function hsAddNowClick(){
+  if(!hsInstallPrompt){hsAddFallback=true;render();return}
+  var ev=hsInstallPrompt;hsInstallPrompt=null;
+  try{
+    ev.prompt();
+    if(ev.userChoice&&typeof ev.userChoice.then==='function')ev.userChoice.then(function(ch){if(ch&&ch.outcome==='accepted')hsClose(true);else{hsAddFallback=true;render()}},function(){hsAddFallback=true;render()});
+  }catch(_){hsAddFallback=true;render()}
 }
 /* v9-93: アプリ内ブラウザ警告を「このまま使う」で閉じた状態。保存はしない
    （同じタブで開いている間だけ有効。開き直せば、また警告が出る）。 */
@@ -821,7 +840,7 @@ function hsGuideView(){
       kids.push(h('button',{type:'button',class:'grow',id:'hs-to-backup',onclick:function(){var st=hsState();if(!st.later)st.later=true;hsOpen=false;hsReShown=false;ui.tab='settings';save();window.scrollTo(0,0)}},['バックアップを書き出しに行く']));
     }
     kids.push(hsSteps([
-      '画面の下の共有ボタン（四角から上向きの矢印が出ているボタン）を押します。',
+      'Safariの画面の下の共有ボタン（四角から上向きの矢印が出ているボタン □↑）を押します。',
       '出てきた一覧を下にずらして、「ホーム画面に追加」を押します。',
       '右上の「追加」を押します。'
     ]));
@@ -829,6 +848,11 @@ function hsGuideView(){
     if(hasRec)kids.push(h('p',{style:'margin:0',text:'追加できたら、できたアイコンから開いて、書き出した控えを復元します。模合の件数と金額が合っているか確かめてください。これからは、アイコンからだけ開いてください。'}));
     else kids.push(h('p',{style:'margin:0',text:'追加できたら、これからはホーム画面のアイコンから開いてください。'}));
   } else {
+    if(hsInstallPrompt){
+      kids.push(h('button',{type:'button',class:'primary',id:'hs-add-now',style:'width:100%;min-height:56px;font-size:1.05em',onclick:function(){hsAddNowClick()}},['追加する']));
+      kids.push(h('p',{class:'hint',style:'margin:0',text:'「追加する」を押すと、追加の確認がすぐ出ます。出ない時は、下の手順で追加してください。'}));
+    }
+    if(hsAddFallback)kids.push(h('p',{class:'hint',id:'hs-add-fallback',style:'margin:0',text:'追加できなかった時は、下の手順でも追加できます。'}));
     kids.push(hsSteps([
       '画面の右上のメニュー（点が縦に3つ並んだボタン ︙）を押します。',
       '「ホーム画面に追加」を押します。',
@@ -837,7 +861,7 @@ function hsGuideView(){
     kids.push(h('p',{class:'hint',style:'margin:0',text:'「アプリをインストール」と出る場合は、それを押しても同じように追加できます。追加できたら、これからはホーム画面のアイコンから開いてください。'}));
   }
   kids.push(h('div',{class:'row'},[
-    h('button',{type:'button',class:'primary grow',id:'hs-added',onclick:function(){hsClose(true)}},['もう追加した']),
+    h('button',{type:'button',class:'grow',id:'hs-added',onclick:function(){hsClose(true)}},['もう追加した']),
     h('button',{type:'button',class:'grow',id:'hs-later',onclick:function(){hsClose(false)}},['あとで'])]));
   return h('div',{class:'hs-layer',id:'hs-guide'},[h('div',{class:'hs-box',role:'dialog','aria-modal':'true'},kids)]);
 }
@@ -1309,7 +1333,7 @@ function hero(){
   var sel=db.groups.length?h('select',{id:'group-select','aria-label':'模合をえらぶ',onchange:function(e){if(e.target.value==='__new'){startWizard();return}db.currentGroupId=e.target.value;ui.open={};change()}},
     db.groups.map(function(x){return h('option',{value:x.id,selected:x.id===db.currentGroupId?true:null,text:x.name})}).concat([h('option',{value:'__new',text:'＋ 新しい模合をつくる'})])):null;
   return h('header',{class:'hero'},[sceneSVG(),heroDeco(),h('div',{class:'hero-in'},[
-    h('div',{class:'brand'},[brandShisa(G()),h('div',{},[h('h1',{text:'模合帳'}),h('small',{text:'v9-100 ・ 管理者専用ローカル保存'})])]),
+    h('div',{class:'brand'},[brandShisa(G()),h('div',{},[h('h1',{text:'模合帳'}),h('small',{text:'v9-102 ・ 管理者専用ローカル保存'})])]),
     (function(){var g=G();return g?h('div',{class:'gname',id:'hero-gname',text:g.name}):null})(),
     h('div',{class:'gsel'},[sel,h('button',{type:'button',id:'new-group-btn',onclick:function(){startWizard()}},['＋ 新しい模合をつくる'])]),
     h('div',{class:'row'},[st,h('button',{type:'button',class:'small',id:'help-btn',onclick:function(){modal={help:true};render()}},['？ つかいかた'])]),
@@ -1771,18 +1795,24 @@ function tabHist(w,g){
     var absentN=c.rows.filter(function(x){return !x.attend}).length;
     var recvLabel=c.recvRows.length?c.recvRows.map(function(x){return x.name+'('+(x.handed?'受取済':'受取予定')+')'}).join('・'):'受取人 未定';
     var unc=c.uncollected.length;
+    /* v9-101: 閉じた状態は「第N回（人数・口数）／日付／受取人／集金 n/m人」だけ。
+       未回収バッジだけは、お金の注意を隠さないため閉じた状態でも見せる。
+       集める額・渡した額・場所・欠席・修正ありは詳細（開いた時）の中に置く。 */
     var it=h('div',{class:'hitem'+(ui.justSaved===r.id?' just-saved':'')},[h('button',{type:'button',class:'hhead','aria-expanded':open?'true':'false',id:'h-'+r.id,onclick:function(){if(ui.open[r.id])delete ui.open[r.id];else{ui.open={};ui.open[r.id]=1}render()}},[
-      h('span',{class:'hno num',text:'第'+r.no+'回（'+c.rows.length+'人・'+c.rows.reduce(function(a,x){return a+x.kuchi},0)+'口'+(absentN?'・欠席'+absentN:'')+'）'}),
-      (r.history&&r.history.length)?h('span',{class:'pill warn',id:'hist-mark-'+r.id,text:'修正あり（'+r.history.length+'回）'}):null,
-      h('span',{class:'hsub num',text:fmtDate(r.date)+(r.place?'・'+r.place:'')}),
+      h('span',{class:'hno num',text:'第'+r.no+'回（'+c.rows.length+'人・'+c.rows.reduce(function(a,x){return a+x.kuchi},0)+'口）'}),
+      h('span',{class:'hsub num',text:fmtDate(r.date)}),
       h('span',{class:'hwho'},[h('span',{class:'recv-chip'},c.recvRows.length?(function(){var parts=['🌺 受取人：'];c.recvRows.forEach(function(x,i){if(i)parts.push('・');parts.push(x.name+'('+(x.handed?'受取済':'受取予定')+')')});return parts})():['🌺 受取人：受取人 未定'])]),
       h('span',{class:'hsum'},[
         h('span',{},['集金 ',h('b',{text:c.paidN+'/'+c.rows.length+'人'})]),
+        unc?h('span',{class:'pill bad',id:'hist-unc-'+r.id,text:'未回収 '+unc+'人'}):null]),
+      h('span',{class:'hopen',text:open?'▲ 閉じる':'▼ 詳しく見る'})])]);
+    if(open){
+      it.appendChild(h('div',{class:'hsum',id:'hist-amounts-'+r.id},[
         h('span',{},['集める額 ',h('b',{class:'num',text:yen(c.dueTotal)}),c.bashoCollect>0?h('span',{class:'due-break num',text:'（模合代'+yen(c.pot)+'＋場代'+yen(c.bashoCollect)+'）'}):null]),
         h('span',{},['渡した額 ',h('b',{class:'num',text:yen(c.recvRows.reduce(function(a,x){return a+x.actual},0))})]),
-        unc?h('span',{class:'pill bad',text:'未回収 '+unc+'人'}):h('span',{class:'pill ok',text:'全員 済'})]),
-      h('span',{class:'hopen',text:open?'▲ 閉じる':'▼ くわしく見る'})])]);
-    if(open){
+        unc?null:h('span',{class:'pill ok',text:'全員 済'})]));
+      if(r.place)it.appendChild(h('div',{class:'hint',text:'場所：'+r.place}));
+      if(absentN)it.appendChild(h('div',{class:'hint',text:'欠席 '+absentN+'人'}));
       it.appendChild(h('div',{class:'sum num'},[
         h('div',{},[h('span',{text:'模合代'}),h('b',{text:yen(c.K)}),h('span',{text:'1口 ・ 全'+c.totalK+'口'})]),
         h('div',{},[h('span',{text:'模合代の合計'}),h('b',{text:yen(c.pot)})]),
